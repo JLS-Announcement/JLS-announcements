@@ -7,7 +7,7 @@
 <title>Jaipuri Luhar Samaj</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:title" content="जयपुरी लुहार समाज">
-<meta property="og:description" content="खबर इंतक़ाल, जियारत, फातेहा, शादी और मीटिंग की सूचना भेजें">
+<meta property="og:description" content="खबर इंतक़ाल, दुआ की दरख़्वास्त, लगन/शादी और मीटिंग की सूचना भेजें">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Noto+Serif+Devanagari:wght@400;600;700&family=Amiri:wght@400;700&display=swap">
 <style>
@@ -91,7 +91,7 @@ h1 { font-size: 1.6rem; font-weight: 800; margin: 0; line-height: 1.15; text-wra
 /* ================================================================== */
 .bubble .q { display: block; border-left: 4px solid #8a9a92; padding-left: 10px; margin: 2px 0; }
 .bubble.wa { white-space: normal; font-size: 0.95rem; line-height: 1.5; overflow-x: auto; }
-.bubble.wa .ln { overflow-wrap: normal; white-space: pre; }
+.bubble.wa .ln { overflow-wrap: anywhere; white-space: pre-wrap; }
 .bubble.wa .q { overflow-wrap: anywhere; }
 .bubble.wa .ln { display: block; min-height: 1.4em; }
 .bubble .q { border-left-color: #25a35f; }
@@ -459,14 +459,126 @@ details { min-width: 0; }
     </section>
   </div>
 
-  <p class="note" style="text-align:center">Version 17 · districts, shaadi form</p>
+  <p class="note" style="text-align:center">Version 20 · jashn-e-shaadi, no engagement</p>
 
-  <!-- ===================== SHAADI (marriage notice) ===================== -->
+  <!-- ===================== DUA KI DARKHAST (request for dua) ===================== -->
+  <div id="duaSection" class="stack" hidden>
+
+    <div class="card">
+      <h2 data-t="secBasic"></h2>
+      <div class="field" id="w_p_date">
+        <label for="p_date"><span data-t="dateLabel"></span> <span class="req">*</span> <span class="opt" id="p_dayShow"></span></label>
+        <input id="p_date" type="date">
+      </div>
+      <div class="grid2">
+        <div class="field" id="w_p_city">
+          <label for="p_city"><span data-t="cityLabel"></span> <span class="req">*</span></label>
+          <input id="p_city" data-ph="cityPh">
+        </div>
+        <div class="field">
+          <label for="p_state" data-t="stateLabel"></label>
+          <select id="p_state"></select>
+        </div>
+      </div>
+      <div class="field" id="g_p_district">
+        <label for="p_district"><span data-t="districtLabel"></span> <span class="opt" data-t="optional"></span></label>
+        <select id="p_district"></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-t="secPerson"></h2>
+      <div class="field">
+        <label for="p_family"><span data-t="familyLabel"></span> <span class="opt" data-t="optional"></span></label>
+        <input id="p_family" data-ph="familyPh">
+      </div>
+      <div class="field" id="w_p_name">
+        <label for="p_name"><span data-t="nameLabel"></span> <span class="req">*</span></label>
+        <input id="p_name" data-ph="namePh">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="p_age"><span data-t="ageLabel"></span> <span class="opt" data-t="optional"></span></label>
+          <input id="p_age" inputmode="numeric" data-ph="agePh">
+        </div>
+        <div class="field">
+          <label for="p_condition" data-t="conditionLabel"></label>
+          <select id="p_condition"></select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="p_admit" data-t="admitLabel"></label>
+          <select id="p_admit"></select>
+        </div>
+        <div class="field">
+          <label for="p_hospital"><span data-t="hospitalLabel"></span> <span class="opt" data-t="optional"></span></label>
+          <input id="p_hospital" data-ph="hospitalPh">
+        </div>
+      </div>
+      <div class="field">
+        <label for="p_note"><span data-t="noteLabel"></span> <span class="opt" data-t="optional"></span></label>
+        <input id="p_note" data-ph="notePh">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span data-t="secPihar"></span> <span class="opt" data-t="optional"></span></h2>
+      <div class="field">
+        <label for="p_piharPlace" data-t="piharPlaceLabel"></label>
+        <input id="p_piharPlace" data-ph="piharPlacePh">
+      </div>
+      <div class="field">
+        <label for="p_piharFamily"><span data-t="piharFamilyLabel"></span> <span class="opt" data-t="oneLineHint"></span></label>
+        <textarea id="p_piharFamily" data-ph="piharFamilyPh"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span data-t="secContact"></span> <span class="opt" data-t="optional"></span></h2>
+      <div class="field">
+        <label for="p_contact" data-t="contactLabel"></label>
+        <input id="p_contact" data-ph="contactPh">
+      </div>
+      <div class="field">
+        <label for="p_phone" data-t="phoneLabel"></label>
+        <input id="p_phone" type="tel" inputmode="tel" data-ph="phonePh">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span data-t="secGroup"></span> <span class="opt" data-t="optional"></span></h2>
+      <div class="field">
+        <label for="p_group" data-t="groupLabel"></label>
+        <input id="p_group">
+      </div>
+      <div class="field">
+        <label for="p_groupLines"><span data-t="groupLinesLabel"></span> <span class="opt" data-t="oneLineHint"></span></label>
+        <textarea id="p_groupLines" data-ph="groupLinesPh"></textarea>
+      </div>
+    </div>
+
+    <section>
+      <div class="step" data-t="stepSend"></div>
+      <div class="card">
+        <div class="bubble" id="duaText"></div>
+        <div class="err" id="duaErr" hidden></div>
+        <button class="btn btn-primary" type="button" id="sendDua" data-t="sendBtn"></button>
+        <div class="note" id="duaNote"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== LAGAN / SHAADI (marriage notice) ===================== -->
   <div id="marriageSection" class="stack" hidden>
 
     <div class="card">
       <h2 data-t="secBasic"></h2>
-      <label class="switch"><input type="checkbox" id="m_bismillah" checked> <span data-t="bismillahLabel"></span></label>
+      <div class="field">
+        <label for="m_kind" data-t="kindLabel"></label>
+        <select id="m_kind"></select>
+      </div>
+      <label class="switch" data-kind="shaadi"><input type="checkbox" id="m_bismillah"> <span data-t="bismillahLabel"></span></label>
       <div class="grid2">
         <div class="field" id="w_m_date">
           <label for="m_date"><span data-t="dateLabel"></span> <span class="req">*</span> <span class="opt" id="m_dayShow"></span></label>
@@ -492,20 +604,20 @@ details { min-width: 0; }
         <select id="m_district"></select>
       </div>
       <div class="field">
+        <label for="m_address"><span data-t="addressLabel"></span> <span class="opt" data-t="optional"></span></label>
+        <input id="m_address" data-ph="addressPh">
+      </div>
+      <div class="field" data-kind="shaadi">
         <label for="m_nikahPlace"><span data-t="nikahPlaceLabel"></span> <span class="opt" data-t="optional"></span></label>
         <input id="m_nikahPlace" data-ph="nikahPlacePh">
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-kind="shaadi">
       <h2 data-t="secVenue"></h2>
       <div class="field">
         <label for="m_venue"><span data-t="venueLabel"></span> <span class="opt" data-t="optional"></span></label>
         <input id="m_venue" data-ph="venuePh">
-      </div>
-      <div class="field">
-        <label for="m_address"><span data-t="addressLabel"></span> <span class="opt" data-t="optional"></span></label>
-        <input id="m_address" data-ph="addressPh">
       </div>
     </div>
 
@@ -521,7 +633,37 @@ details { min-width: 0; }
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-kind="lagan">
+      <h2 data-t="secLagan"></h2>
+      <div class="field">
+        <label for="m_laganTo"><span data-t="laganToLabel"></span> <span class="opt" data-t="optional"></span></label>
+        <input id="m_laganTo" data-ph="laganToPh">
+      </div>
+      <div class="field">
+        <label for="m_by"><span data-t="byLabel"></span> <span class="opt" data-t="linesHint"></span></label>
+        <textarea id="m_by" data-ph="byPh"></textarea>
+      </div>
+    </div>
+
+    <div class="card" data-kind="shaadi">
+      <h2><span data-t="secHaldi"></span> <span class="opt" data-t="optional"></span></h2>
+      <div class="grid2">
+        <div class="field">
+          <label for="m_haldiDate" data-t="haldiDateLabel"></label>
+          <input id="m_haldiDate" type="date">
+        </div>
+        <div class="field">
+          <label for="m_haldiTime" data-t="haldiTimeLabel"></label>
+          <input id="m_haldiTime" type="time">
+        </div>
+      </div>
+      <div class="field">
+        <label for="m_haldiAddress" data-t="haldiAddressLabel"></label>
+        <input id="m_haldiAddress" data-ph="haldiAddressPh">
+      </div>
+    </div>
+
+    <div class="card" data-kind="shaadi">
       <h2 data-t="secGroom"></h2>
       <div class="field" id="w_m_groom">
         <label for="m_groom"><span data-t="groomLabel"></span> <span class="req">*</span></label>
@@ -533,7 +675,7 @@ details { min-width: 0; }
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-kind="shaadi">
       <h2><span data-t="secExtra"></span> <span class="opt" data-t="optional"></span></h2>
       <div class="field">
         <label for="m_bigBhatthi" data-t="bigBhatthiLabel"></label>
@@ -561,9 +703,13 @@ details { min-width: 0; }
         <label for="m_peravani" data-t="peravaniLabel"></label>
         <input id="m_peravani" data-ph="peravaniPh">
       </div>
+      <div class="field">
+        <label for="m_note" data-t="noteLabel"></label>
+        <input id="m_note" data-ph="notePh">
+      </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-kind="shaadi">
       <h2><span data-t="secPeople"></span> <span class="opt" data-t="optional"></span></h2>
       <div class="field">
         <label for="m_arakin"><span data-t="arakinLabel"></span> <span class="opt" data-t="linesHint"></span></label>
@@ -637,7 +783,7 @@ details { min-width: 0; }
 //
 //   1.  Settings ................ the few values you may want to change
 //   2.  Common helpers .......... dates, times, copy, phone check
-//   3.  Shared lists ............ states and districts (Gujarat, MP, Rajasthan)
+//   3.  Shared lists ............ states and districts (6 states)
 //
 //   PART A — KHABAR INTEQAL (death notice: inteqal / ziyarat / fateha)
 //   A1  Screen text ............. Hindi + English labels, dropdown lists
@@ -651,14 +797,17 @@ details { min-width: 0; }
 //   A9  Example data ............ filled in when FILL_EXAMPLE is true
 //   A10 Buttons and inputs ...... connects clicks to the functions above
 //
-//   PART B — SHAADI (marriage notice)
-//   B1  Marriage form ........... texts, reading, message, sending
+//   PART B — DUA KI DARKHAST (request for dua)
+//   B1  Dua form ................ texts, reading, message, sending
 //
-//   PART C — OTHER ANNOUNCEMENTS (sagai, birth, meeting, blood, other)
-//   C1  Texts, types and fields
-//   C2  Building the form and the message
+//   PART C — LAGAN / SHAADI (marriage notice)
+//   C1  Lagan / Shaadi form ..... texts, reading, two messages, sending
 //
-//   PART D — START .............. runs when the page opens
+//   PART D — OTHER ANNOUNCEMENTS (sagai, meeting)
+//   D1  Texts, types and fields
+//   D2  Building the form and the message
+//
+//   PART E — START .............. runs when the page opens
 // =====================================================================
 
 // =====================================================================
@@ -819,6 +968,8 @@ var STATE_OPTIONS = [
 ];
 
 // Districts by state (same keys as the states above): value, Hindi text, English text.
+// An optional 4th and 5th item is the old name (Hindi, English). It is shown only in the
+// dropdown, to help people find the district: "Dharashiv (Osmanabad)".
 // To add a district or another state, add one line here — nothing else needs to change.
 var DISTRICTS = {
   gujarat: [
@@ -955,6 +1106,112 @@ var DISTRICTS = {
     ["Ujjain", "उज्जैन", "Ujjain"],
     ["Umaria", "उमरिया", "Umaria"],
     ["Vidisha", "विदिशा", "Vidisha"]
+  ],
+  maharashtra: [
+    ["Ahilyanagar", "अहिल्यानगर", "Ahilyanagar", "अहमदनगर", "Ahmednagar"],
+    ["Akola", "अकोला", "Akola"],
+    ["Amravati", "अमरावती", "Amravati"],
+    ["Beed", "बीड", "Beed"],
+    ["Bhandara", "भंडारा", "Bhandara"],
+    ["Buldhana", "बुलढाणा", "Buldhana"],
+    ["Chandrapur", "चंद्रपुर", "Chandrapur"],
+    ["Chhatrapati Sambhajinagar", "छत्रपति संभाजीनगर", "Chhatrapati Sambhajinagar", "औरंगाबाद", "Aurangabad"],
+    ["Dharashiv", "धाराशिव", "Dharashiv", "उस्मानाबाद", "Osmanabad"],
+    ["Dhule", "धुले", "Dhule"],
+    ["Gadchiroli", "गढ़चिरौली", "Gadchiroli"],
+    ["Gondia", "गोंदिया", "Gondia"],
+    ["Hingoli", "हिंगोली", "Hingoli"],
+    ["Jalgaon", "जलगाँव", "Jalgaon"],
+    ["Jalna", "जालना", "Jalna"],
+    ["Kolhapur", "कोल्हापुर", "Kolhapur"],
+    ["Latur", "लातूर", "Latur"],
+    ["Mumbai City", "मुंबई शहर", "Mumbai City"],
+    ["Mumbai Suburban", "मुंबई उपनगर", "Mumbai Suburban"],
+    ["Nagpur", "नागपुर", "Nagpur"],
+    ["Nanded", "नांदेड़", "Nanded"],
+    ["Nandurbar", "नंदुरबार", "Nandurbar"],
+    ["Nashik", "नासिक", "Nashik"],
+    ["Palghar", "पालघर", "Palghar"],
+    ["Parbhani", "परभणी", "Parbhani"],
+    ["Pune", "पुणे", "Pune"],
+    ["Raigad", "रायगढ़", "Raigad"],
+    ["Ratnagiri", "रत्नागिरी", "Ratnagiri"],
+    ["Sangli", "सांगली", "Sangli"],
+    ["Satara", "सतारा", "Satara"],
+    ["Sindhudurg", "सिंधुदुर्ग", "Sindhudurg"],
+    ["Solapur", "सोलापुर", "Solapur"],
+    ["Thane", "ठाणे", "Thane"],
+    ["Wardha", "वर्धा", "Wardha"],
+    ["Washim", "वाशिम", "Washim"],
+    ["Yavatmal", "यवतमाल", "Yavatmal"]
+  ],
+  telangana: [
+    ["Adilabad", "आदिलाबाद", "Adilabad"],
+    ["Bhadradri Kothagudem", "भद्राद्री कोठागुडेम", "Bhadradri Kothagudem"],
+    ["Hanumakonda", "हनमकोंडा", "Hanumakonda"],
+    ["Hyderabad", "हैदराबाद", "Hyderabad"],
+    ["Jagtial", "जगतियाल", "Jagtial"],
+    ["Jangaon", "जनगांव", "Jangaon"],
+    ["Jayashankar Bhupalpally", "जयशंकर भूपालपल्ली", "Jayashankar Bhupalpally"],
+    ["Jogulamba Gadwal", "जोगुलांबा गदवाल", "Jogulamba Gadwal"],
+    ["Kamareddy", "कामारेड्डी", "Kamareddy"],
+    ["Karimnagar", "करीमनगर", "Karimnagar"],
+    ["Khammam", "खम्मम", "Khammam"],
+    ["Kumuram Bheem Asifabad", "कुमुरम भीम आसिफाबाद", "Kumuram Bheem Asifabad"],
+    ["Mahabubabad", "महबूबाबाद", "Mahabubabad"],
+    ["Mahabubnagar", "महबूबनगर", "Mahabubnagar"],
+    ["Mancherial", "मंचेरियल", "Mancherial"],
+    ["Medak", "मेदक", "Medak"],
+    ["Medchal-Malkajgiri", "मेडचल-मलकाजगिरी", "Medchal-Malkajgiri"],
+    ["Mulugu", "मुलुगु", "Mulugu"],
+    ["Nagarkurnool", "नागरकुरनूल", "Nagarkurnool"],
+    ["Nalgonda", "नलगोंडा", "Nalgonda"],
+    ["Narayanpet", "नारायणपेट", "Narayanpet"],
+    ["Nirmal", "निर्मल", "Nirmal"],
+    ["Nizamabad", "निज़ामाबाद", "Nizamabad"],
+    ["Peddapalli", "पेद्दापल्ली", "Peddapalli"],
+    ["Rajanna Sircilla", "राजन्ना सिरसिला", "Rajanna Sircilla"],
+    ["Rangareddy", "रंगारेड्डी", "Rangareddy"],
+    ["Sangareddy", "संगारेड्डी", "Sangareddy"],
+    ["Siddipet", "सिद्दीपेट", "Siddipet"],
+    ["Suryapet", "सूर्यापेट", "Suryapet"],
+    ["Vikarabad", "विकाराबाद", "Vikarabad"],
+    ["Wanaparthy", "वानपर्ती", "Wanaparthy"],
+    ["Warangal", "वारंगल", "Warangal"],
+    ["Yadadri Bhuvanagiri", "यदाद्री भुवनगिरि", "Yadadri Bhuvanagiri"]
+  ],
+  karnataka: [
+    ["Bagalkote", "बागलकोट", "Bagalkote"],
+    ["Ballari", "बल्लारी", "Ballari", "बेल्लारी", "Bellary"],
+    ["Belagavi", "बेलगावी", "Belagavi", "बेलगाम", "Belgaum"],
+    ["Bengaluru Rural", "बेंगलुरु ग्रामीण", "Bengaluru Rural"],
+    ["Bengaluru South", "बेंगलुरु दक्षिण", "Bengaluru South", "रामनगर", "Ramanagara"],
+    ["Bengaluru Urban", "बेंगलुरु शहरी", "Bengaluru Urban"],
+    ["Bidar", "बीदर", "Bidar"],
+    ["Chamarajanagar", "चामराजनगर", "Chamarajanagar"],
+    ["Chikkaballapur", "चिक्काबल्लापुर", "Chikkaballapur"],
+    ["Chikkamagaluru", "चिक्कमगलुरु", "Chikkamagaluru", "चिकमगलूर", "Chikmagalur"],
+    ["Chitradurga", "चित्रदुर्ग", "Chitradurga"],
+    ["Dakshina Kannada", "दक्षिण कन्नड़", "Dakshina Kannada"],
+    ["Davanagere", "दावणगेरे", "Davanagere"],
+    ["Dharwad", "धारवाड़", "Dharwad"],
+    ["Gadag", "गदग", "Gadag"],
+    ["Hassan", "हासन", "Hassan"],
+    ["Haveri", "हावेरी", "Haveri"],
+    ["Kalaburagi", "कलबुर्गी", "Kalaburagi", "गुलबर्गा", "Gulbarga"],
+    ["Kodagu", "कोडगु", "Kodagu"],
+    ["Kolar", "कोलार", "Kolar"],
+    ["Koppal", "कोप्पल", "Koppal"],
+    ["Mandya", "मांड्या", "Mandya"],
+    ["Mysuru", "मैसूरु", "Mysuru", "मैसूर", "Mysore"],
+    ["Raichur", "रायचूर", "Raichur"],
+    ["Shivamogga", "शिवमोग्गा", "Shivamogga", "शिमोगा", "Shimoga"],
+    ["Tumakuru", "तुमकुरु", "Tumakuru", "तुमकुर", "Tumkur"],
+    ["Udupi", "उडुपी", "Udupi"],
+    ["Uttara Kannada", "उत्तर कन्नड़", "Uttara Kannada"],
+    ["Vijayanagara", "विजयनगर", "Vijayanagara"],
+    ["Vijayapura", "विजयपुरा", "Vijayapura", "बीजापुर", "Bijapur"],
+    ["Yadgir", "यादगीर", "Yadgir"]
   ]
 };
 
@@ -973,6 +1230,8 @@ function fillDistrictSelect(select, stateKey) {
     var option = document.createElement("option");
     option.value = list[i][0];
     option.textContent = currentLang === "en" ? list[i][2] : list[i][1];
+    var oldName = currentLang === "en" ? list[i][4] : list[i][3];
+    if (oldName) { option.textContent = option.textContent + " (" + oldName + ")"; }
     select.appendChild(option);
     if (list[i][0] === keepValue) { found = true; }
   }
@@ -2530,21 +2789,346 @@ for (var di = 0; di < deathInputs.length; di++) {
 }
 
 // #####################################################################
-// PART B — SHAADI (marriage notice)
+// PART B — DUA KI DARKHAST (request for dua for a sick person)
 // #####################################################################
 
 // =====================================================================
-// B1.  MARRIAGE FORM — texts, message and sending
-// Its own form with dropdowns; it builds the card-style WhatsApp message.
+// B1.  DUA FORM — texts, message and sending
+// Its own form; it builds the Dua message from the sick person's details.
+// =====================================================================
+
+// ---------------------------------------------------------------------
+// Settings and dropdown lists
+// ---------------------------------------------------------------------
+
+// The line of hands at the very top of the message. Make it shorter if it wraps on small phones.
+var DUA_DECORATION = "🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲";
+
+// How the person is: value, Hindi text, English text.
+var CONDITION_OPTIONS = [
+  ["nasaz", "नासाज़ है", "is unwell"],
+  ["bahut", "बहुत ज़्यादा नासाज़ है", "is seriously unwell"],
+  ["zakhmi", "हादसे में ज़ख़्मी है", "is injured in an accident"],
+  ["operation", "का ऑपरेशन होना है", "is going to have an operation"],
+  ["operated", "का ऑपरेशन हुआ है", "has had an operation"]
+];
+
+// Where the person is right now: value, Hindi text, English text.
+// The first choice means "not in hospital" (unless a hospital name is typed).
+var ADMIT_OPTIONS = [
+  ["", "— नहीं —", "— No —"],
+  ["admit", "एडमिट है", "admitted"],
+  ["icu", "ICU पर एडमिट है", "admitted in ICU"],
+  ["ventilator", "वेंटिलेटर पर है", "on a ventilator"],
+  ["treatment", "इलाज चल रहा है", "under treatment"]
+];
+
+// ---------------------------------------------------------------------
+// Screen text (Hindi and English)
+// ---------------------------------------------------------------------
+
+var PT = {
+  hi: {
+    secBasic: "जगह और तारीख",
+    dateLabel: "तारीख",
+    cityLabel: "शहर",
+    cityPh: "उदाहरण: चौमूं",
+    stateLabel: "राज्य",
+    districtLabel: "ज़िला",
+    optional: "(वैकल्पिक)",
+    oneLineHint: "(हर लाइन में एक)",
+
+    secPerson: "बीमार की जानकारी",
+    familyLabel: "रिश्ता और परिवार",
+    familyPh: "उदाहरण: ज़नाब मुबारक अली जी (चौमूं के अगवान) की अहलिया",
+    nameLabel: "बीमार का नाम",
+    namePh: "उदाहरण: रहमत बी",
+    ageLabel: "उम्र",
+    agePh: "75",
+    conditionLabel: "हालत",
+    admitLabel: "हॉस्पिटल में",
+    hospitalLabel: "हॉस्पिटल का नाम",
+    hospitalPh: "उदाहरण: बराला हॉस्पिटल, चौमूं",
+    noteLabel: "अपनी तरफ़ से कुछ और",
+    notePh: "उदाहरण: आज रात ऑपरेशन है",
+
+    secPihar: "पीहर",
+    piharPlaceLabel: "पीहर की जगह",
+    piharPlacePh: "उदाहरण: बिलाड़ा-राजस्थान",
+    piharFamilyLabel: "पीहर का परिवार",
+    piharFamilyPh: "मरहूम हाजी मोहम्मद इस्माइल जी (जिलिया के जिन्द्रान) की बेटी\nमरहूम मोहम्मद याकूब जी, मोहम्मद असलम जी की बहन हैं",
+
+    secContact: "संपर्क",
+    contactLabel: "अगवान / संपर्क करने वाले",
+    contactPh: "उदाहरण: मुबारिक अली जी अगवान चौमूं राजस्थान",
+    phoneLabel: "फ़ोन नंबर",
+    phonePh: "77422-82196",
+
+    secGroup: "ग्रुप",
+    groupLabel: "ग्रुप का नाम",
+    groupLinesLabel: "नीचे के नाम और नंबर",
+    groupLinesPh: "मुहम्मद आरिफ मुग़ल घाटवा राजस्थान - 9887159895",
+
+    stepSend: "भेजें",
+    sendBtn: "WhatsApp पर भेजें",
+    missing: "ये जानकारी भरें: ",
+    missDate: "तारीख",
+    missCity: "शहर",
+    missName: "बीमार का नाम"
+  },
+  en: {
+    secBasic: "Place and date",
+    dateLabel: "Date",
+    cityLabel: "City",
+    cityPh: "Example: Chomu",
+    stateLabel: "State",
+    districtLabel: "District",
+    optional: "(optional)",
+    oneLineHint: "(one per line)",
+
+    secPerson: "About the person who is ill",
+    familyLabel: "Relation and family",
+    familyPh: "Example: Janab Mubarak Ali ji (Agwan of Chomu)'s wife",
+    nameLabel: "Name of the person",
+    namePh: "Example: Rehmat Bi",
+    ageLabel: "Age",
+    agePh: "75",
+    conditionLabel: "Condition",
+    admitLabel: "In hospital",
+    hospitalLabel: "Hospital name",
+    hospitalPh: "Example: Barala Hospital, Chomu",
+    noteLabel: "Anything else to add",
+    notePh: "Example: Operation is tonight",
+
+    secPihar: "Pihar (maternal home)",
+    piharPlaceLabel: "Pihar place",
+    piharPlacePh: "Example: Bilara-Rajasthan",
+    piharFamilyLabel: "Pihar family",
+    piharFamilyPh: "Daughter of Marhoom Haji Mohammad Ismail ji\nSister of Mohammad Yakub ji, Mohammad Aslam ji",
+
+    secContact: "Contact",
+    contactLabel: "Agwan / contact person",
+    contactPh: "Example: Mubarik Ali ji Agwan Chomu Rajasthan",
+    phoneLabel: "Phone number",
+    phonePh: "77422-82196",
+
+    secGroup: "Group",
+    groupLabel: "Group name",
+    groupLinesLabel: "Names and numbers at the bottom",
+    groupLinesPh: "Mohammad Arif Mughal Ghatwa Rajasthan - 9887159895",
+
+    stepSend: "Send",
+    sendBtn: "Send on WhatsApp",
+    missing: "Please fill: ",
+    missDate: "Date",
+    missCity: "City",
+    missName: "Name of the person"
+  }
+};
+
+function pt(key) {
+  return PT[currentLang][key];
+}
+
+// Words used inside the WhatsApp message
+var PW = {
+  hi: {
+    title: "दुआ की दरख़्वास्त",
+    request: "आप सभी हज़रात से इल्तिजा है कि सेहतयाबी (तंदुरुस्ती) के लिए दुआ करें। अल्लाह सुब्हानहु व तआला जल्द से जल्द शिफ़ा-ए-कामिला अता करे।"
+  },
+  en: {
+    title: "Request for Dua",
+    request: "We request all of you to pray for good health and recovery. May Allah Subhanahu wa Ta'ala grant a complete and speedy cure (shifa-e-kamila)."
+  }
+};
+
+function pw(key) {
+  return PW[currentLang][key];
+}
+
+// Fills every label, placeholder and dropdown of the Dua form in the current language.
+function applyDuaLanguage() {
+  var labelled = document.querySelectorAll("#duaSection [data-t]");
+  for (var i = 0; i < labelled.length; i++) {
+    labelled[i].textContent = pt(labelled[i].getAttribute("data-t"));
+  }
+  var withPlaceholder = document.querySelectorAll("#duaSection [data-ph]");
+  for (var k = 0; k < withPlaceholder.length; k++) {
+    withPlaceholder[k].placeholder = pt(withPlaceholder[k].getAttribute("data-ph"));
+  }
+  fillSelect(getById("p_state"), STATE_OPTIONS);
+  fillSelect(getById("p_condition"), CONDITION_OPTIONS);
+  fillSelect(getById("p_admit"), ADMIT_OPTIONS);
+  refreshDistricts("p_state", "p_district", "g_p_district");
+}
+
+// ---------------------------------------------------------------------
+// Reading the form
+// ---------------------------------------------------------------------
+
+function readDuaData() {
+  var stateKey = readInput("p_state");
+  return {
+    date: readInput("p_date"),
+    city: readInput("p_city"),
+    state: optionText(STATE_OPTIONS, stateKey),
+    district: districtText(stateKey, readInput("p_district")),
+    family: readInput("p_family"),
+    name: readInput("p_name"),
+    age: readInput("p_age"),
+    condition: readInput("p_condition"),
+    admit: readInput("p_admit"),
+    hospital: readInput("p_hospital"),
+    note: readInput("p_note"),
+    piharPlace: readInput("p_piharPlace"),
+    piharFamily: readLines("p_piharFamily"),
+    contact: readInput("p_contact"),
+    phone: readInput("p_phone"),
+    group: readInput("p_group"),
+    groupLines: readLines("p_groupLines")
+  };
+}
+
+// ---------------------------------------------------------------------
+// Building the WhatsApp message
+// ---------------------------------------------------------------------
+
+// "अभी बराला हॉस्पिटल, चौमूं में ICU पर एडमिट है" / "currently admitted in ICU at Barala Hospital"
+function hospitalPart(data) {
+  var admit = data.admit;
+  if (admit === "" && data.hospital) { admit = "admit"; }
+  if (admit === "") { return ""; }
+  var status = optionText(ADMIT_OPTIONS, admit);
+  if (currentLang === "en") {
+    return "currently " + status + " at " + (data.hospital || "the hospital");
+  }
+  return "अभी " + (data.hospital || "हॉस्पिटल") + " में " + status;
+}
+
+// "ज़नाब मुबारक अली जी की अहलिया *रहमत बी [उम्र 75 साल]* बहुत ज़्यादा नासाज़ है, अभी ... एडमिट है।"
+function duaSentence(data) {
+  if (!data.name) { return ""; }
+  var age = "";
+  if (data.age) { age = currentLang === "en" ? " [Age " + data.age + "]" : " [उम्र " + data.age + " साल]"; }
+  var person = joinFilled([data.family, "*" + data.name + age + "*"], " ");
+  var condition = optionText(CONDITION_OPTIONS, data.condition);
+  return joinFilled([person + " " + condition, hospitalPart(data)], ", ") + (currentLang === "en" ? "." : "।");
+}
+
+function buildDuaText(data) {
+  var lines = [DUA_DECORATION, "", "*🤲 " + pw("title") + " 🤲*"];
+  if (data.date) { lines.push(""); lines.push("*" + dateWithDay(data.date) + "*"); }
+  if (data.city) { lines.push(""); lines.push("🛣️ *" + cityLine(data) + "* 🛣️"); }
+
+  var sentence = duaSentence(data);
+  if (sentence) { lines.push(""); lines.push(sentence); }
+  lines.push("");
+  lines.push("_" + pw("request") + "_ 🤲🤲🤲");
+  if (data.note) { lines.push(""); lines.push("_" + data.note + "_"); }
+
+  var piharRows = [rowLine("🏡", label("पीहर", "Pihar"), data.piharPlace)];
+  for (var i = 0; i < data.piharFamily.length; i++) { piharRows.push("> " + data.piharFamily[i]); }
+  pushSection(lines, "", piharRows);
+
+  pushSection(lines, "", [
+    rowLine("👤", label("संपर्क", "Contact"), data.contact),
+    rowLine("📲", label("फ़ोन", "Phone"), data.phone)
+  ]);
+
+  if (data.group || data.groupLines.length > 0) {
+    lines.push(FOOTER_LINE);
+    if (data.group) { lines.push("_" + data.group + "_"); }
+    for (var k = 0; k < data.groupLines.length; k++) { lines.push("> " + data.groupLines[k]); }
+  }
+  return lines.join("\n");
+}
+
+// ---------------------------------------------------------------------
+// Page behaviour and sending
+// ---------------------------------------------------------------------
+
+function updateDua() {
+  var data = readDuaData();
+  var box = getById("duaText");
+  box.classList.add("wa");
+  showWhatsAppPreview(box, buildDuaText(data));
+  getById("p_dayShow").textContent = data.date ? "(" + dayNameOf(data.date) + ")" : "";
+}
+
+function findDuaMissing(data) {
+  var missing = [];
+  var marks = ["w_p_date", "w_p_city", "w_p_name"];
+  for (var i = 0; i < marks.length; i++) { getById(marks[i]).classList.remove("bad"); }
+  if (!data.date) { missing.push(pt("missDate")); getById("w_p_date").classList.add("bad"); }
+  if (!data.city) { missing.push(pt("missCity")); getById("w_p_city").classList.add("bad"); }
+  if (!data.name) { missing.push(pt("missName")); getById("w_p_name").classList.add("bad"); }
+  return missing;
+}
+
+function sendDuaNotice() {
+  var data = readDuaData();
+  var missing = findDuaMissing(data);
+  var errorBox = getById("duaErr");
+  if (missing.length > 0) {
+    errorBox.textContent = pt("missing") + missing.join(", ");
+    errorBox.hidden = false;
+    var firstBad = document.querySelector("#duaSection .field.bad input");
+    if (firstBad) { firstBad.focus(); }
+    return;
+  }
+  errorBox.hidden = true;
+  var message = buildDuaText(data);
+  copyAsBackup(message);
+  openWhatsApp(message);
+  var note = getById("duaNote");
+  note.textContent = dt("helpText");
+  note.classList.add("guide");
+}
+
+// ---------------------------------------------------------------------
+// Buttons and inputs
+// ---------------------------------------------------------------------
+
+getById("sendDua").addEventListener("click", sendDuaNotice);
+
+// The district list depends on the state, so it is refreshed before the preview.
+getById("p_state").addEventListener("change", function () {
+  refreshDistricts("p_state", "p_district", "g_p_district");
+});
+
+var duaInputs = document.querySelectorAll("#duaSection input, #duaSection select, #duaSection textarea");
+for (var di = 0; di < duaInputs.length; di++) {
+  duaInputs[di].addEventListener("input", updateDua);
+  duaInputs[di].addEventListener("change", updateDua);
+}
+
+
+// #####################################################################
+// PART C — LAGAN / SHAADI (marriage notice)
+// #####################################################################
+
+// =====================================================================
+// C1.  LAGAN / SHAADI FORM — texts, messages and sending
+// One form with a dropdown: Lagan (wedding date is fixed) or Shaadi (full details).
 // =====================================================================
 
 // ---------------------------------------------------------------------
 // Screen text (Hindi and English)
 // ---------------------------------------------------------------------
 
+// What can be sent from this form: value, Hindi text, English text.
+var MARRIAGE_KIND_OPTIONS = [
+  ["lagan", "लगन — शादी की तारीख़ तय हुई", "Lagan — wedding date is fixed"],
+  ["shaadi", "शादी — निकाह, बारात वग़ैरह की पूरी सूचना", "Shaadi — full details of nikah, barat etc."]
+];
+
+// The two decoration lines at the top of the Lagan message.
+var LAGAN_TOP_LINES = ["☪️🔴☪️🔴☪️🔴☪️", "🌹💐🌷♥️🪴💐🌹"];
+
 var MT = {
   hi: {
-    secBasic: "शादी की जानकारी",
+    secBasic: "लगन / शादी की जानकारी",
+    kindLabel: "क्या भेजना है",
     bismillahLabel: "ऊपर बिस्मिल्लाह और सलाम लिखें",
     dateLabel: "शादी की तारीख",
     nikahTimeLabel: "निकाह का वक़्त",
@@ -2556,6 +3140,12 @@ var MT = {
     nikahPlacePh: "उदाहरण: मोडासा",
     optional: "(वैकल्पिक)",
     linesHint: "(हर लाइन में एक: नाम - नंबर)",
+
+    secLagan: "लगन",
+    laganToLabel: "लगन किसे दिया जाएगा",
+    laganToPh: "उदाहरण: जिवन पुर, गुजरात, किशनपुरा के अगवान परिवार",
+    byLabel: "बाय",
+    byPh: "बदरुद्दीन जी लिचाना के दितावत जादर वाले - 9898449219",
 
     secVenue: "शादी मुकाम",
     venueLabel: "मुकाम का नाम",
@@ -2575,6 +3165,13 @@ var MT = {
     groomFamilyLabel: "दूल्हे का परिवार",
     groomFamilyPh: "उदाहरण: पुंसरी, मरहूम रोशन जी के पोते, मरहूम इशहाक जी उर्फ़ कालू जी के लड़के",
 
+    secHaldi: "हल्दी",
+    haldiDateLabel: "हल्दी की तारीख",
+    haldiTimeLabel: "हल्दी का वक़्त",
+    haldiAddressLabel: "हल्दी का पता",
+    haldiAddressPh: "उदाहरण: स्वामीनारायण मंदिर के सामने, अल्लाह नगर वास",
+    noteLabel: "नोट",
+    notePh: "उदाहरण: ये शादी मोडासा इजलास के क़ानून के मुताबिक़ होगी",
     secExtra: "भत्थी, बारात और पेरावनी",
     bigBhatthiLabel: "बड़ी भत्थी",
     bigBhatthiPh: "उदाहरण: खेड़ब्रह्मा, गुजरात — आलम जी किशनपुरा के अगवान",
@@ -2609,7 +3206,8 @@ var MT = {
     missGroom: "दूल्हे का नाम"
   },
   en: {
-    secBasic: "Marriage details",
+    secBasic: "Lagan / marriage details",
+    kindLabel: "What to send",
     bismillahLabel: "Write Bismillah and Salaam at the top",
     dateLabel: "Wedding date",
     nikahTimeLabel: "Nikah time",
@@ -2621,6 +3219,12 @@ var MT = {
     nikahPlacePh: "Example: Modasa",
     optional: "(optional)",
     linesHint: "(one per line: name - number)",
+
+    secLagan: "Lagan",
+    laganToLabel: "To whom the Lagan will be given",
+    laganToPh: "Example: Jivan Pur, Gujarat, Agwan family of Kishanpura",
+    byLabel: "By",
+    byPh: "Badruddin ji Lichana ke Ditawat Jadar wale - 9898449219",
 
     secVenue: "Venue",
     venueLabel: "Venue name",
@@ -2640,6 +3244,13 @@ var MT = {
     groomFamilyLabel: "Groom's family",
     groomFamilyPh: "Example: Punsari, grandson of Marhoom Roshanji, son of Marhoom Ishaqji alias Kaluji",
 
+    secHaldi: "Haldi",
+    haldiDateLabel: "Haldi date",
+    haldiTimeLabel: "Haldi time",
+    haldiAddressLabel: "Haldi address",
+    haldiAddressPh: "Example: In front of Swaminarayan Mandir, Allah Nagar Vas",
+    noteLabel: "Note",
+    notePh: "Example: This wedding will follow the rules of the Modasa Ijlas",
     secExtra: "Bhatthi, Barat and Peravani",
     bigBhatthiLabel: "Bari Bhatthi",
     bigBhatthiPh: "Example: Khedbrahma, Gujarat — Alamji, Agwan of Kishanpura",
@@ -2682,19 +3293,27 @@ function mt(key) {
 // Words used inside the WhatsApp message
 var MW = {
   hi: {
-    title: "शादी मुबारक",
+    title: "जश्ने ए शादी",
+    haldi: "हल्दी", nikah: "निकाह", note: "नोट", barat: "बारात",
+    laganTitle: "खबर इत्तेला",
+    lagan: "लगन",
+    by: "बाय",
     bismillah: "बिस्मिल्लाह हिर्रहमा निर्रहीम",
     salam: "अस्सलामु अलैकुम",
     venue: "शादी मुकाम", bride: "दुल्हन", groom: "दूल्हा",
-    bhatthi: "भत्थी", barat: "बारात", peravani: "पेरावनी",
+    bigBhatthi: "बड़ी भत्थी", bhatthi: "भत्थी", peravani: "पेरावनी",
     arakin: "अराकिन", muntazir: "आपकी आमद के मुन्तज़िर"
   },
   en: {
-    title: "Marriage Announcement",
+    title: "Jashn-e-Shaadi",
+    haldi: "Haldi", nikah: "Nikah", note: "Note", barat: "Barat",
+    laganTitle: "Khabar Ittela",
+    lagan: "Lagan",
+    by: "By",
     bismillah: "Bismillah hir-Rahman nir-Raheem",
     salam: "Assalamu Alaikum",
     venue: "Venue", bride: "Bride", groom: "Groom",
-    bhatthi: "Bhatthi", barat: "Barat", peravani: "Peravani",
+    bigBhatthi: "Bari Bhatthi", bhatthi: "Bhatthi", peravani: "Peravani",
     arakin: "Arakin", muntazir: "Waiting for your presence"
   }
 };
@@ -2713,8 +3332,19 @@ function applyMarriageLanguage() {
   for (var k = 0; k < withPlaceholder.length; k++) {
     withPlaceholder[k].placeholder = mt(withPlaceholder[k].getAttribute("data-ph"));
   }
+  fillSelect(getById("m_kind"), MARRIAGE_KIND_OPTIONS);
   fillSelect(getById("m_state"), STATE_OPTIONS);
   refreshDistricts("m_state", "m_district", "g_m_district");
+  applyMarriageKind();
+}
+
+// Shows only the parts that belong to the chosen kind (Lagan or Shaadi).
+function applyMarriageKind() {
+  var kind = readInput("m_kind") || "lagan";
+  var parts = document.querySelectorAll("#marriageSection [data-kind]");
+  for (var i = 0; i < parts.length; i++) {
+    parts[i].hidden = parts[i].getAttribute("data-kind") !== kind;
+  }
 }
 
 // ---------------------------------------------------------------------
@@ -2724,6 +3354,7 @@ function applyMarriageLanguage() {
 function readMarriageData() {
   var stateKey = readInput("m_state");
   return {
+    kind: readInput("m_kind") || "lagan",
     bismillah: getById("m_bismillah").checked,
     date: readInput("m_date"),
     nikahTime: readInput("m_nikahTime"),
@@ -2743,11 +3374,17 @@ function readMarriageData() {
     baratDate: readInput("m_baratDate"),
     baratTime: readInput("m_baratTime"),
     peravani: readInput("m_peravani"),
+    note: readInput("m_note"),
+    haldiDate: readInput("m_haldiDate"),
+    haldiTime: readInput("m_haldiTime"),
+    haldiAddress: readInput("m_haldiAddress"),
     arakin: readLines("m_arakin"),
     muntazir: readLines("m_muntazir"),
     familyName: readInput("m_familyName"),
     group: readInput("m_group"),
-    panchayat: readLines("m_panchayat")
+    panchayat: readLines("m_panchayat"),
+    laganTo: readInput("m_laganTo"),
+    by: readLines("m_by")
   };
 }
 
@@ -2781,58 +3418,144 @@ function pushListSection(lines, heading, items) {
   for (var i = 0; i < items.length; i++) { lines.push("> " + items[i]); }
 }
 
+// The lines at the very bottom, the same for Lagan and Shaadi.
+function pushMarriageFooter(lines, data, separator) {
+  if (!data.group && data.panchayat.length === 0) { return; }
+  lines.push(separator || FOOTER_LINE);
+  if (data.group) { lines.push("_" + data.group + "_"); }
+  for (var i = 0; i < data.panchayat.length; i++) { lines.push("> " + data.panchayat[i]); }
+}
+
+// "<bride family> *<bride>* की शादी की तारीख *29/11/2026, इतवार* को *सुबह 10:00 बजे* मुकर्रर की जाएगी।"
+function laganSentence(data) {
+  if (!data.bride) { return ""; }
+  var who = joinFilled([data.brideFamily, "*" + data.bride + "*"], " ");
+  var when = dateWithDay(data.date);
+  var time = timeInWords(data.nikahTime);
+  if (currentLang === "en") {
+    return "The wedding date of " + who + " is fixed for *" + when + "*" + (time ? " at *" + time + "*" : "") + ". In sha Allah.";
+  }
+  return who + " की शादी की तारीख *" + when + "* को" + (time ? " *" + time + "*" : "") + " मुकर्रर की जाएगी। इन शा अल्लाह।";
+}
+
+// The Lagan message ("Khabar Ittela"): the wedding date is fixed and the Lagan goes to the groom's family.
+function buildLaganText(data) {
+  var lines = [LAGAN_TOP_LINES[0], LAGAN_TOP_LINES[1], "⭐ *" + mw("laganTitle") + "* ⭐"];
+  if (data.city) { lines.push("*" + cityLine(data) + "*"); }
+  var timing = eventTiming(data.date, "", data.nikahTime);
+  if (timing) { lines.push("🟢 *" + timing + "* 🟢"); }
+  pushSection(lines, "", [rowLine("📍", label("पता", "Address"), data.address)]);
+
+  var sentence = laganSentence(data);
+  if (sentence) { lines.push(""); lines.push(sentence); }
+  if (data.laganTo) {
+    var given = currentLang === "en" ? mw("lagan") + " will be given to " + data.laganTo + "." : data.laganTo + " को दिया जाएगा।";
+    lines.push("");
+    lines.push("_❤️ " + (currentLang === "en" ? "" : mw("lagan") + " ❤️ ") + given + "_");
+    lines.push("_" + (currentLang === "en" ? "In sha Allah." : "इन शा अल्लाह।") + "_");
+  }
+  if (data.by.length > 0) {
+    lines.push("");
+    lines.push("🟢 *" + mw("by") + "* 🟢");
+    for (var i = 0; i < data.by.length; i++) { lines.push("> " + data.by[i]); }
+  }
+  pushMarriageFooter(lines, data);
+  return lines.join("\n");
+}
+
 function buildMarriageText(data) {
-  var lines = [];
-  framedHeading(lines, "💐💐  " + mw("title") + "  💐💐");
+  if (data.kind === "lagan") { return buildLaganText(data); }
+  return buildShaadiText(data);
+}
+
+// "*मंगलवार 17/11/2026* को दोपहर 4 बजे। इन शा अल्लाह।"
+function haldiSentence(data) {
+  var when = dateWithDay(data.haldiDate);
+  var time = timeInWords(data.haldiTime);
+  if (!when && !time) { return ""; }
+  if (currentLang === "en") {
+    return joinFilled([when ? "*" + when + "*" : "", time ? "at *" + time + "*" : ""], " ") + ". In sha Allah.";
+  }
+  return joinFilled([when ? "*" + when + "* को" : "", time ? "*" + time + "*" : ""], " ") + " इन शा अल्लाह।";
+}
+
+// "<bride family> *🌹 <bride> 🌹* की शादी की तारीख *18/11/2026, बुधवार* को मुकर्रर की गई है।"
+function nikahSentence(data) {
+  var who = joinFilled([data.brideFamily, data.bride ? "*🌹 " + data.bride + " 🌹*" : ""], " ");
+  var when = dateWithDay(data.date);
+  if (!who) { return ""; }
+  if (currentLang === "en") {
+    return "The wedding date of " + who + " is fixed" + (when ? " for *" + when + "*" : "") + ".";
+  }
+  return who + " की शादी की तारीख" + (when ? " *" + when + "* को" : "") + " मुकर्रर की गई है।";
+}
+
+// "<barat from> <groom family> *🌹 <groom> 🌹* की बारात आएगी। इन शा अल्लाह।"
+function baratSentence(data) {
+  var who = joinFilled([data.baratFrom, data.groomFamily, data.groom ? "*🌹 " + data.groom + " 🌹*" : ""], " ");
+  if (!who) { return ""; }
+  var timing = eventTiming(data.baratDate, "", data.baratTime);
+  if (currentLang === "en") {
+    return "The barat of " + who + (timing ? " will arrive on *" + timing + "*" : " will arrive") + ". In sha Allah.";
+  }
+  return who + " की" + (timing ? " *" + timing + "* को" : "") + " आएगी। इन शा अल्लाह।";
+}
+
+// One titled block: "*🟡 हल्दी 🟡*" followed by its lines (skipped when there is nothing to show).
+function pushTitledBlock(lines, title, bodyLines) {
+  var filled = [];
+  pushFilled(filled, bodyLines);
+  if (filled.length === 0) { return; }
+  lines.push("");
+  lines.push("*" + title + "*");
+  for (var i = 0; i < filled.length; i++) { lines.push(filled[i]); }
+}
+
+// The Shaadi message ("Jashn-e-Shaadi"): haldi, nikah, bhatthi, note, barat, arakin.
+function buildShaadiText(data) {
+  var lines = [LAGAN_TOP_LINES[0], LAGAN_TOP_LINES[1], "", "*☪️🌹💐 " + mw("title") + " 🌹💐☪️*"];
   if (data.bismillah) {
     lines.push("_" + mw("bismillah") + "_");
     lines.push("_" + mw("salam") + "_");
   }
-  var sentence = marriageSentence(data);
-  if (sentence) { lines.push(""); lines.push(sentence); }
+  if (data.city) { lines.push(""); lines.push("*_" + cityLine(data) + "_*"); }
 
-  // The date is already in the sentence above, so it is only a row when there is no sentence.
-  pushSection(lines, "", [
-    sentence ? "" : rowLine("📅", label("तारीख", "Date"), dateWithDay(data.date)),
-    rowLine("📍", label("शहर", "City"), data.city ? cityLine(data) : ""),
-    rowLine("🕌", label("निकाह", "Nikah"), nikahText(data))
+  pushTitledBlock(lines, "🟡 " + mw("haldi") + " 🟡", [
+    haldiSentence(data),
+    rowLine("📍", label("पता", "Address"), data.haldiAddress)
   ]);
 
-  pushSection(lines, sectionHeading("📍", mw("venue")), [
-    rowLine("🏛", label("नाम", "Name"), data.venue),
-    rowLine("🏠", label("पता", "Address"), data.address)
+  var nikahWhere = nikahText(data);
+  pushTitledBlock(lines, "❤️ " + mw("nikah") + " ❤️", [
+    nikahSentence(data),
+    rowLine("🕌", label("निकाह", "Nikah"), nikahWhere),
+    rowLine("🏛", label("मुकाम", "Venue"), data.venue),
+    rowLine("📍", label("पता", "Address"), data.address)
   ]);
-  pushSection(lines, sectionHeading("👰", mw("bride")), [
-    rowLine("👰", label("नाम", "Name"), data.bride),
-    rowLine("👪", label("परिवार", "Family"), data.brideFamily)
-  ]);
-  pushSection(lines, sectionHeading("🤵", mw("groom")), [
-    rowLine("🤵", label("नाम", "Name"), data.groom),
-    rowLine("👪", label("परिवार", "Family"), data.groomFamily)
-  ]);
-  pushSection(lines, sectionHeading("🍽", mw("bhatthi")), [
-    rowLine("🍽", label("बड़ी भत्थी", "Bari Bhatthi"), data.bigBhatthi),
-    rowLine("🍽", label("भत्थी", "Bhatthi"), data.bhatthi)
-  ]);
-  pushSection(lines, sectionHeading("🎊", mw("barat")), [
-    rowLine("📍", label("कहाँ से", "From"), data.baratFrom),
-    rowLine("📅", label("वक़्त", "Time"), eventTiming(data.baratDate, "", data.baratTime))
-  ]);
+
+  pushTitledBlock(lines, "🟡 " + mw("bigBhatthi") + " 🟡", [data.bigBhatthi]);
+  pushTitledBlock(lines, "🟢 " + mw("bhatthi") + " 🟢", [data.bhatthi]);
+  pushTitledBlock(lines, "♦️ " + mw("note") + " ♦️", [data.note]);
+  pushTitledBlock(lines, "❤️ " + mw("barat") + " ❤️", [baratSentence(data)]);
   if (data.peravani) {
-    pushListSection(lines, sectionHeading("🎁", mw("peravani")), [data.peravani]);
+    pushTitledBlock(lines, "🎁 " + mw("peravani") + " 🎁", [data.peravani]);
   }
-  pushListSection(lines, sectionHeading("📞", mw("arakin")), data.arakin);
-  pushListSection(lines, sectionHeading("🌷", mw("muntazir")), data.muntazir);
 
+  if (data.arakin.length > 0) {
+    lines.push("");
+    lines.push("💚 *" + mw("arakin") + "* 💚");
+    for (var i = 0; i < data.arakin.length; i++) { lines.push("> " + data.arakin[i]); }
+  }
+  if (data.muntazir.length > 0) {
+    lines.push("");
+    lines.push("🌷 *" + mw("muntazir") + "* 🌷");
+    for (var k = 0; k < data.muntazir.length; k++) { lines.push("> " + data.muntazir[k]); }
+  }
   if (data.familyName) {
     lines.push("");
-    lines.push("_" + (currentLang === "en" ? "All " + data.familyName + " family" : "समस्त " + data.familyName + " परिवार") + "_");
+    lines.push("*" + (currentLang === "en" ? "All " + data.familyName + " family" : "समस्त " + data.familyName + " परिवार") + "*");
   }
-  if (data.group || data.panchayat.length > 0) {
-    lines.push(FOOTER_LINE);
-    if (data.group) { lines.push("_" + data.group + "_"); }
-    for (var i = 0; i < data.panchayat.length; i++) { lines.push("> " + data.panchayat[i]); }
-  }
+  pushMarriageFooter(lines, data, "〰️〰️〰️〰️〰️〰️〰️");
   return lines.join("\n");
 }
 
@@ -2841,6 +3564,7 @@ function buildMarriageText(data) {
 // ---------------------------------------------------------------------
 
 function updateMarriage() {
+  applyMarriageKind();
   var data = readMarriageData();
   var box = getById("marriageText");
   box.classList.add("wa");
@@ -2855,7 +3579,7 @@ function findMarriageMissing(data) {
   if (!data.date) { missing.push(mt("missDate")); getById("w_m_date").classList.add("bad"); }
   if (!data.city) { missing.push(mt("missCity")); getById("w_m_city").classList.add("bad"); }
   if (!data.bride) { missing.push(mt("missBride")); getById("w_m_bride").classList.add("bad"); }
-  if (!data.groom) { missing.push(mt("missGroom")); getById("w_m_groom").classList.add("bad"); }
+  if (data.kind === "shaadi" && !data.groom) { missing.push(mt("missGroom")); getById("w_m_groom").classList.add("bad"); }
   return missing;
 }
 
@@ -2866,7 +3590,7 @@ function sendMarriageNotice() {
   if (missing.length > 0) {
     errorBox.textContent = mt("missing") + missing.join(", ");
     errorBox.hidden = false;
-    var firstBad = document.querySelector("#marriageSection .field.bad input");
+    var firstBad = document.querySelector("#marriageSection .field.bad input:not([hidden])");
     if (firstBad) { firstBad.focus(); }
     return;
   }
@@ -2898,11 +3622,11 @@ for (var mi = 0; mi < marriageInputs.length; mi++) {
 
 
 // #####################################################################
-// PART C — OTHER ANNOUNCEMENTS (sagai, birth, meeting, blood, other)
+// PART D — OTHER ANNOUNCEMENTS (sagai, meeting)
 // #####################################################################
 
 // =====================================================================
-// C1.  TEXTS, TYPES AND FIELDS
+// D1.  TEXTS, TYPES AND FIELDS
 // Hindi/English texts, the list of announcement types and their fields.
 // =====================================================================
 
@@ -2949,31 +3673,11 @@ var UI = {
   }
 };
 
+// The tiles, in this order. "special" types have their own form (Parts A, B, C).
 var TYPES = [
   { id: "inteqal", icon: "⚫", name: { hi: "खबर इंतक़ाल", en: "Khabar Inteqal" }, special: "death" },
-  { id: "marriage", icon: "💐", name: { hi: "शादी", en: "Marriage" }, special: "marriage" },
-  {
-    id: "engagement", icon: "💍",
-    name: { hi: "सगाई", en: "Engagement" },
-    header: { hi: "💍💍 *सगाई मुबारक* 💍💍", en: "💍💍 *Engagement Announcement* 💍💍" },
-    fields: [
-      { key: "groom", hi: "लड़के का नाम", en: "Boy's name", exHi: "अब्दुल रहमान", exEn: "Abdul Rehman", required: true, intro: true },
-      { key: "bride", hi: "लड़की का नाम", en: "Girl's name", exHi: "शबनम बानो", exEn: "Shabnam Bano", required: true, intro: true },
-      { key: "families", hi: "परिवार", en: "Families", exHi: "खोखर परिवार एवं पवार परिवार", exEn: "Khokhar and Pawar families" },
-      { key: "date", hi: "तारीख", en: "Date", kind: "date", required: true },
-      { key: "venue", hi: "स्थान", en: "Venue", exHi: "जमात खाना", exEn: "Jamat Khana" }
-    ]
-  },
-  {
-    id: "birth", icon: "👶",
-    name: { hi: "खुशखबरी", en: "Birth" },
-    header: { hi: "🎉🎉 *खुशखबरी* 🎉🎉", en: "🎉🎉 *Good News* 🎉🎉" },
-    fields: [
-      { key: "parents", hi: "माता-पिता का नाम", en: "Parents' names", exHi: "सलीम भाई और रुखसाना", exEn: "Salim Bhai and Rukhsana", required: true, intro: true },
-      { key: "baby", hi: "बेटा / बेटी", en: "Baby boy / baby girl", exHi: "बेटा", exEn: "baby boy", intro: true },
-      { key: "date", hi: "तारीख", en: "Date", kind: "date" }
-    ]
-  },
+  { id: "dua", icon: "🤲", name: { hi: "दुआ की दरख़्वास्त", en: "Dua ki Darkhast" }, special: "dua" },
+  { id: "marriage", icon: "💐", name: { hi: "लगन / शादी", en: "Lagan / Shaadi" }, special: "marriage" },
   {
     id: "meeting", icon: "📢",
     name: { hi: "मीटिंग", en: "Meeting" },
@@ -2985,27 +3689,6 @@ var TYPES = [
       { key: "venue", hi: "स्थान", en: "Venue", exHi: "जमात खाना", exEn: "Jamat Khana", required: true },
       { key: "agenda", hi: "मुख्य बातें", en: "Agenda", kind: "long", exHi: "हिसाब, नई कमेटी", exEn: "Accounts, new committee" }
     ]
-  },
-  {
-    id: "blood", icon: "🩸",
-    name: { hi: "खून चाहिए", en: "Blood needed" },
-    header: { hi: "🩸🩸 *अर्जेंट: खून की ज़रूरत* 🩸🩸", en: "🩸🩸 *URGENT: Blood Required* 🩸🩸" },
-    fields: [
-      { key: "bloodGroup", hi: "ब्लड ग्रुप", en: "Blood group", exHi: "B+", exEn: "B+", required: true },
-      { key: "units", hi: "कितनी यूनिट", en: "Units", exHi: "2", exEn: "2" },
-      { key: "patient", hi: "मरीज़ का नाम", en: "Patient name", exHi: "अनवर भाई", exEn: "Anwar Bhai" },
-      { key: "hospital", hi: "अस्पताल", en: "Hospital", exHi: "SSG अस्पताल, वडोदरा", exEn: "SSG Hospital, Vadodara", required: true },
-      { key: "contact", hi: "संपर्क नंबर", en: "Contact number", kind: "tel", exHi: "98XXX XXXXX", exEn: "98XXX XXXXX", required: true }
-    ]
-  },
-  {
-    id: "general", icon: "📝",
-    name: { hi: "अन्य सूचना", en: "Other news" },
-    header: { hi: "📢📢 *सूचना* 📢📢", en: "📢📢 *Announcement* 📢📢" },
-    fields: [
-      { key: "subject", hi: "विषय", en: "Subject", exHi: "जमात खाने की मरम्मत", exEn: "Jamat Khana repair work", required: true },
-      { key: "details", hi: "पूरी जानकारी", en: "Details", kind: "long", exHi: "इतवार को जमात खाना बंद रहेगा", exEn: "The hall will be closed on Sunday", required: true }
-    ]
   }
 ];
 
@@ -3013,7 +3696,7 @@ var currentType = TYPES[0];
 var savedValues = {};
 
 // =====================================================================
-// C2.  BUILDING THE FORM AND THE MESSAGE
+// D2.  BUILDING THE FORM AND THE MESSAGE
 // Draws the tiles and fields, builds the message, connects the buttons.
 // =====================================================================
 
@@ -3109,6 +3792,7 @@ function chooseType(type) {
   rememberValues();
   currentType = type;
   getById("deathSection").hidden = type.special !== "death";
+  getById("duaSection").hidden = type.special !== "dua";
   getById("marriageSection").hidden = type.special !== "marriage";
   getById("genericSection").hidden = !!type.special;
   drawTiles();
@@ -3116,6 +3800,7 @@ function chooseType(type) {
   hideError();
   updatePreview();
   if (type.special === "death") { updateDeath(); }
+  if (type.special === "dua") { updateDua(); }
   if (type.special === "marriage") { updateMarriage(); }
 }
 
@@ -3125,12 +3810,14 @@ function changeLanguage(lang) {
   try { localStorage.setItem("samajLang", lang); } catch (e) {}
   drawStaticText();
   applyDeathLanguage();
+  applyDuaLanguage();
   applyMarriageLanguage();
   if (!getById("exampleBar").hidden) { fillDeathExample(); applyDeathKind(); }
   drawTiles();
   drawFields();
   updatePreview();
   updateDeath();
+  updateDua();
   updateMarriage();
 }
 
@@ -3142,28 +3829,13 @@ function readValue(key) {
 
 function introLine(type) {
   var hi = currentLang === "hi";
-  if (type.id === "engagement") {
-    var groom = readValue("groom");
-    var bride = readValue("bride");
-    if (groom && bride) { return hi ? "*" + groom + "* संग *" + bride + "*" : "*" + groom + "* & *" + bride + "*"; }
-    return "";
-  }
-  if (type.id === "birth") {
-    var parents = readValue("parents");
-    if (!parents) { return ""; }
-    var baby = readValue("baby");
-    if (hi) { return parents + " के घर " + (baby || "बच्चे") + " की पैदाइश हुई है। मुबारकबाद!"; }
-    return parents + " are blessed with " + (baby || "a baby") + ". Congratulations!";
-  }
   return "";
 }
 
 // Icon shown before each field in the WhatsApp message
 var FIELD_ICONS = {
-  groom: "🤵", bride: "👰", groomFamily: "👨‍👩‍👦", brideFamily: "👨‍👩‍👧", families: "👨‍👩‍👧‍👦",
-  parents: "👨‍👩‍👦", baby: "👶", date: "📅", time: "🕐", venue: "📍", contact: "📞",
-  subject: "📝", agenda: "📋", details: "📋", bloodGroup: "🩸", units: "💉",
-  patient: "🧑", hospital: "🏥"
+  groom: "🤵", bride: "👰", families: "👨‍👩‍👧‍👦", date: "📅", time: "🕐", venue: "📍",
+  subject: "📝", agenda: "📋"
 };
 
 function buildMessage() {
@@ -3250,11 +3922,11 @@ getById("f_extra").addEventListener("input", updatePreview);
 getById("f_sender").addEventListener("input", updatePreview);
 
 // #####################################################################
-// PART D — START
+// PART E — START
 // #####################################################################
 
 // =====================================================================
-// D.  START
+// E.  START
 // Runs once when the page opens.
 // =====================================================================
 
@@ -3262,12 +3934,15 @@ applyDeathLanguage();
 getById("d_group").value = DEFAULT_GROUP_LINE;
 getById("m_group").value = DEFAULT_GROUP_LINE;
 getById("m_date").value = todayIso();
+getById("p_group").value = DEFAULT_GROUP_LINE;
+getById("p_date").value = todayIso();
 getById("d_date").value = todayIso();
 getById("d_tadfinDate").value = todayIso();
 if (FILL_EXAMPLE) { fillDeathExample(); }
 
 drawStaticText();
 applyDeathLanguage();
+applyDuaLanguage();
 applyMarriageLanguage();
 drawTiles();
 chooseType(TYPES[0]);
