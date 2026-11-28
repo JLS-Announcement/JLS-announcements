@@ -459,7 +459,7 @@ details { min-width: 0; }
     </section>
   </div>
 
-  <p class="note" style="text-align:center">Version 20 · jashn-e-shaadi, no engagement</p>
+  <p class="note" style="text-align:center">Version 20 · saves to GitHub · <a id="recordsLink" href="records.html" style="color:var(--accent)">सभी सूचनाएं देखें / View all</a></p>
 
   <!-- ===================== DUA KI DARKHAST (request for dua) ===================== -->
   <div id="duaSection" class="stack" hidden>
@@ -830,6 +830,14 @@ var FILL_EXAMPLE = false;
 // false = rows in the WhatsApp message have no small icon (only the main emoji
 // in the headings stay). Set true to show an icon in front of every row again.
 var SHOW_ROW_ICONS = false;
+
+// Address of the save service (the Cloudflare Worker in save-service/worker.js).
+// Every announcement sent from this form is saved to GitHub through it.
+// Example: "https://jls-save.your-name.workers.dev". Leave empty to turn saving off.
+var SAVE_URL = "https://jls-save-data.ranuluhar786.workers.dev";
+
+// Link to the page that lists the saved announcements. Leave empty to hide the link.
+var RECORDS_PAGE = "records.html";
 
 // =====================================================================
 // 2.  COMMON HELPERS
@@ -2668,9 +2676,34 @@ function copyAsBackup(messageText) {
   copyText(messageText, function () {}, function () {});
 }
 
+// Saves the announcement to GitHub through the save service. It runs quietly in
+// the background: if saving fails, sending on WhatsApp still works as before.
+// The same message is not saved twice (e.g. when Send is pressed again).
+var lastSavedMessage = "";
+function saveSubmission(category, type, typeName, fields, message) {
+  if (!SAVE_URL || !message || message === lastSavedMessage) { return; }
+  lastSavedMessage = message;
+  var body = JSON.stringify({
+    category: category, type: type, typeName: typeName,
+    lang: currentLang, fields: fields, message: message
+  });
+  try {
+    // "text/plain" keeps this a simple request, so it is not blocked or delayed.
+    fetch(SAVE_URL.replace(/\/+$/, "") + "/submit", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: body,
+      keepalive: body.length < 60000
+    }).then(function (response) {
+      if (!response.ok) { lastSavedMessage = ""; }
+    }, function () { lastSavedMessage = ""; });
+  } catch (e) { lastSavedMessage = ""; }
+}
+
 function sendDeathNotice() {
   var data = checkDeathForm();
   if (!data) { return; }
+  saveSubmission("death", data.kind, word("title")[data.kind] || "", data, buildStyledText(data));
   if (sendMode !== "card") {
     var message = messageForMode(data);
     copyAsBackup(message);
@@ -3078,6 +3111,7 @@ function sendDuaNotice() {
   }
   errorBox.hidden = true;
   var message = buildDuaText(data);
+  saveSubmission("other", "dua", TYPES[1].name[currentLang], data, message);
   copyAsBackup(message);
   openWhatsApp(message);
   var note = getById("duaNote");
@@ -3596,6 +3630,7 @@ function sendMarriageNotice() {
   }
   errorBox.hidden = true;
   var message = buildMarriageText(data);
+  saveSubmission("marriage", data.kind, data.kind === "shaadi" ? mw("title") : mw("laganTitle"), data, message);
   copyAsBackup(message);
   openWhatsApp(message);
   var note = getById("marriageNote");
@@ -3897,6 +3932,11 @@ getById("sendLink").addEventListener("click", function (event) {
     return;
   }
   hideError();
+  var genericFields = {};
+  currentType.fields.forEach(function (field) { genericFields[field.key] = readValue(field.key); });
+  genericFields.extra = getById("f_extra").value.trim();
+  genericFields.sender = getById("f_sender").value.trim();
+  saveSubmission("other", currentType.id, currentType.name[currentLang], genericFields, buildMessage());
   copyAsBackup(buildMessage());
   getById("note").textContent = dt("helpText");
 });
@@ -3930,6 +3970,7 @@ getById("f_sender").addEventListener("input", updatePreview);
 // Runs once when the page opens.
 // =====================================================================
 
+if (RECORDS_PAGE) { getById("recordsLink").href = RECORDS_PAGE; } else { getById("recordsLink").hidden = true; }
 applyDeathLanguage();
 getById("d_group").value = DEFAULT_GROUP_LINE;
 getById("m_group").value = DEFAULT_GROUP_LINE;

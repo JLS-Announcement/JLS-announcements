@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#008069">
+<title>Jaipuri Luhar Samaj · Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/* Colours match the form page (index.html) */
+:root {
+  --bg: #efe7dc; --card: #ffffff; --fg: #111b21; --muted: #667781; --line: #d9dee1;
+  --accent: #008069; --accent-ink: #ffffff; --tile-on: #e6f6ee; --bubble: #d9fdd3;
+  --header: #008069; --header-ink: #ffffff; --input: #f0f2f5; --error: #c62828;
+  --notice: #ffeecd; --notice-ink: #54471e;
+  --font: "Mukta", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b141a; --card: #202c33; --fg: #e9edef; --muted: #8696a0; --line: #2a3942;
+    --accent: #00a884; --accent-ink: #0b141a; --tile-on: #10352a; --bubble: #005c4b;
+    --header: #202c33; --header-ink: #e9edef; --input: #2a3942; --error: #f2958c;
+    --notice: #182229; --notice-ink: #ffd279; color-scheme: dark;
+  }
+}
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.45; padding-bottom: 48px; }
+.appbar { position: sticky; top: 0; z-index: 9; background: var(--header); color: var(--header-ink); box-shadow: 0 1px 3px rgba(11,20,26,.2); }
+.appbar-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+.appbar-text { flex: 1; min-width: 0; }
+.appbar h1 { font-size: 1.15rem; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appbar .sub { margin: 0; font-size: .8rem; opacity: .85; }
+.lang { display: inline-flex; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.14); border-radius: 999px; overflow: hidden; flex: none; }
+.lang button { font: inherit; font-size: .85rem; font-weight: 600; border: 0; background: transparent; color: var(--header-ink); padding: 4px 10px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--header-ink); color: var(--header); }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 0; display: grid; gap: 12px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--input); padding: 4px; border-radius: 12px; }
+.tabs button { font: inherit; font-weight: 700; border: 0; border-radius: 9px; padding: 10px 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--card); color: var(--accent); box-shadow: 0 1px 2px rgba(11,20,26,.18); }
+.tabs .count { font-weight: 600; font-size: .8rem; opacity: .8; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { font: inherit; font-size: .9rem; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tools { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+input, select { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; width: 100%; }
+select { width: auto; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.list { display: grid; gap: 10px; }
+.item { background: var(--card); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px .5px rgba(11,20,26,.13); display: grid; gap: 6px; }
+.item-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.badge { font-size: .8rem; font-weight: 700; color: var(--accent); background: var(--tile-on); border-radius: 6px; padding: 2px 8px; }
+.saved { font-size: .8rem; color: var(--muted); }
+.item h3 { margin: 0; font-size: 1.08rem; font-weight: 800; line-height: 1.3; }
+.facts { color: var(--muted); font-size: .92rem; }
+details summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: .92rem; }
+.bubble { margin-top: 8px; background: var(--bubble); border-radius: 10px; padding: 10px 12px; font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.row-btns { display: flex; gap: 8px; margin-top: 8px; }
+.small-btn { font: inherit; font-size: .88rem; font-weight: 700; border: 1.5px solid var(--accent); color: var(--accent); background: transparent; border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+.state { text-align: center; color: var(--muted); padding: 28px 12px; background: var(--card); border-radius: 12px; }
+.state.err { color: var(--error); }
+.back { text-align: center; font-size: .9rem; }
+.back a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="appbar-text">
+      <h1 id="tTitle"></h1>
+      <p class="sub" id="tSub"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langHi">हिं</button>
+      <button type="button" id="langEn">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+    <input id="search" type="search" autocomplete="off">
+    <select id="year" aria-label="Year"></select>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="back"><a href="index.html" id="tBack"></a></p>
+</main>
+
+<script>
+// =====================================================================
+// SETTINGS — only change these
+// =====================================================================
+
+// The same address as SAVE_URL in index.html (the Cloudflare Worker).
+// Leave empty only if the data files are in this same public repository,
+// then the page reads data/<section>/<year>.json directly.
+var API_URL = "https://jls-save-data.ranuluhar786.workers.dev";
+
+// First year to show in the year list when API_URL is empty.
+var START_YEAR = 2026;
+
+// =====================================================================
+// TEXTS
+// =====================================================================
+
+var T = {
+  hi: {
+    title: "जयपुरी लुहार समाज", sub: "भेजी गई सभी सूचनाएं",
+    marriage: "शादी", death: "इंतक़ाल", other: "अन्य",
+    all: "सभी", search: "नाम, शहर या कुछ भी खोजें…",
+    loading: "लोड हो रहा है…", empty: "इस हिस्से में अभी कोई सूचना नहीं है।",
+    noMatch: "खोज से कुछ नहीं मिला।", failed: "सूचनाएं लोड नहीं हो सकीं। थोड़ी देर बाद फिर कोशिश करें।",
+    fullMsg: "पूरा संदेश देखें", copy: "कॉपी करें", copied: "कॉपी हो गया ✓", share: "WhatsApp पर भेजें",
+    saved: "सेव: ", back: "← सूचना फॉर्म पर जाएं",
+    marhoom: "मरहूम", marhooma: "मरहूमा", urf: "उर्फ़", hamrah: "हमराह",
+    tadfin: "तदफ़ीन", date: "तारीख"
+  },
+  en: {
+    title: "Jaipuri Luhar Samaj", sub: "All announcements sent",
+    marriage: "Marriage", death: "Death", other: "Other",
+    all: "All", search: "Search name, city or anything…",
+    loading: "Loading…", empty: "No announcements in this section yet.",
+    noMatch: "Nothing matches your search.", failed: "Could not load the announcements. Please try again later.",
+    fullMsg: "Show full message", copy: "Copy", copied: "Copied ✓", share: "Send on WhatsApp",
+    saved: "Saved: ", back: "← Back to the announcement form",
+    marhoom: "Marhoom", marhooma: "Marhooma", urf: "alias", hamrah: "with",
+    tadfin: "Burial", date: "Date"
+  }
+};
+
+// Sub-types inside each section (same ids as the form)
+var SUBTYPES = {
+  marriage: [],
+  death: [
+    { id: "inteqal", hi: "खबर इंतक़ाल", en: "Khabar Inteqal" },
+    { id: "ziyarat", hi: "जियारत", en: "Ziyarat" },
+    { id: "fateha", hi: "फातेहा", en: "Fateha" }
+  ],
+  other: [
+    { id: "dua", hi: "दुआ की दरख़्वास्त", en: "Dua ki Darkhast" },
+    { id: "engagement", hi: "सगाई", en: "Engagement" },
+    { id: "birth", hi: "खुशखबरी", en: "Birth" },
+    { id: "meeting", hi: "मीटिंग", en: "Meeting" },
+    { id: "blood", hi: "खून चाहिए", en: "Blood needed" },
+    { id: "general", hi: "अन्य सूचना", en: "Other news" }
+  ]
+};
+var SECTIONS = ["marriage", "death", "other"];
+var ICONS = { marriage: "💐", death: "⚫", other: "📢" };
+
+// =====================================================================
+// STATE
+// =====================================================================
+
+var lang = "hi";
+try { var s = localStorage.getItem("samajLang"); if (s === "hi" || s === "en") { lang = s; } } catch (e) {}
+var data = { marriage: [], death: [], other: [] };
+var section = "death";
+var subtype = "";
+var loadState = "loading";
+var hashSection = (location.hash || "").replace("#", "");
+if (SECTIONS.indexOf(hashSection) >= 0) { section = hashSection; }
+
+function t(key) { return T[lang][key]; }
+function el(id) { return document.getElementById(id); }
+
+// =====================================================================
+// HELPERS
+// =====================================================================
+
+function formatDate(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) { return iso || ""; }
+  var p = iso.slice(0, 10).split("-");
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+
+function formatSaved(iso) {
+  var d = new Date(iso);
+  if (isNaN(d)) { return ""; }
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+
+function joinFilled(parts, sep) {
+  return parts.filter(function (p) { return p && String(p).trim(); }).join(sep);
+}
+
+function subtypeName(sec, id, fallback) {
+  var list = SUBTYPES[sec] || [];
+  for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i][lang]; } }
+  return fallback || id || "";
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+}
+
+// WhatsApp style: *bold*, _italic_, ~strike~
+function whatsAppToHtml(message) {
+  return escapeHtml(message)
+    .replace(/\*([^*\n]+)\*/g, "<b>$1</b>")
+    .replace(/(^|[\s(])_([^_\n]+)_/g, "$1<i>$2</i>")
+    .replace(/~([^~\n]+)~/g, "<s>$1</s>");
+}
+
+// Title and short facts for each record
+function describe(entry) {
+  var f = entry.fields || {};
+  var place = joinFilled([f.city, f.district, f.state], ", ");
+  if (entry.category === "death") {
+    var name = joinFilled([f.female ? t("marhooma") : t("marhoom"), f.name], " ");
+    if (f.urf) { name += " (" + t("urf") + " " + f.urf + ")"; }
+    var dateFor = entry.type === "ziyarat" ? f.ziyaratDate : entry.type === "fateha" ? f.fatehaDate : f.date;
+    return { title: name, facts: joinFilled([place, formatDate(dateFor), f.age ? f.age + (lang === "hi" ? " साल" : " yrs") : ""], " · ") };
+  }
+  if (entry.category === "marriage") {
+    return { title: joinFilled([f.bride, f.groom], " " + t("hamrah") + " "), facts: joinFilled([place, formatDate(f.date), f.venue], " · ") };
+  }
+  var main = f.subject || f.parents || f.name || joinFilled([f.groom, f.bride], " & ") ||
+    (f.bloodGroup ? f.bloodGroup + (f.hospital ? " · " + f.hospital : "") : "");
+  return { title: main || subtypeName("other", entry.type, entry.typeName), facts: joinFilled([formatDate(f.date), f.venue || f.hospital, f.time], " · ") };
+}
+
+// =====================================================================
+// DRAWING
+// =====================================================================
+
+function drawStatic() {
+  document.documentElement.lang = lang;
+  el("tTitle").textContent = t("title");
+  el("tSub").textContent = t("sub");
+  el("search").placeholder = t("search");
+  el("tBack").textContent = t("back");
+  el("langHi").setAttribute("aria-pressed", lang === "hi");
+  el("langEn").setAttribute("aria-pressed", lang === "en");
+}
+
+function drawTabs() {
+  var box = el("tabs");
+  box.innerHTML = "";
+  SECTIONS.forEach(function (sec) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", sec === section);
+    b.innerHTML = ICONS[sec] + " " + escapeHtml(t(sec)) + ' <span class="count">(' + (data[sec] || []).length + ")</span>";
+    b.addEventListener("click", function () {
+      section = sec; subtype = "";
+      history.replaceState(null, "", "#" + sec);
+      drawAll();
+    });
+    box.appendChild(b);
+  });
+}
+
+function drawChips() {
+  var box = el("chips");
+  box.innerHTML = "";
+  var list = SUBTYPES[section];
+  box.hidden = list.length === 0;
+  [{ id: "", hi: T.hi.all, en: T.en.all }].concat(list).forEach(function (st) {
+    var count = (data[section] || []).filter(function (e) { return !st.id || e.type === st.id; }).length;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", st.id === subtype);
+    b.textContent = st[lang] + " (" + count + ")";
+    b.addEventListener("click", function () { subtype = st.id; drawAll(); });
+    box.appendChild(b);
+  });
+}
+
+function drawList() {
+  var box = el("list");
+  box.innerHTML = "";
+  if (loadState !== "ready") {
+    var msg = document.createElement("div");
+    msg.className = "state" + (loadState === "failed" ? " err" : "");
+    msg.textContent = loadState === "failed" ? t("failed") : t("loading");
+    box.appendChild(msg);
+    return;
+  }
+  var query = el("search").value.trim().toLowerCase();
+  var entries = (data[section] || []).filter(function (e) {
+    if (subtype && e.type !== subtype) { return false; }
+    if (!query) { return true; }
+    return (e.message + " " + JSON.stringify(e.fields || {})).toLowerCase().indexOf(query) >= 0;
+  });
+  if (entries.length === 0) {
+    var none = document.createElement("div");
+    none.className = "state";
+    none.textContent = (data[section] || []).length ? t("noMatch") : t("empty");
+    box.appendChild(none);
+    return;
+  }
+  entries.forEach(function (entry) {
+    var d = describe(entry);
+    var item = document.createElement("article");
+    item.className = "item";
+    item.innerHTML =
+      '<div class="item-top"><span class="badge"></span><span class="saved"></span></div>' +
+      "<h3></h3><div class=\"facts\"></div>" +
+      "<details><summary></summary><div class=\"bubble\"></div>" +
+      '<div class="row-btns"><button type="button" class="small-btn copy"></button>' +
+      '<a class="small-btn share" target="_blank" rel="noopener" style="text-decoration:none"></a></div></details>';
+    item.querySelector(".badge").textContent = section === "marriage" ? t("marriage") : subtypeName(section, entry.type, entry.typeName);
+    item.querySelector(".saved").textContent = t("saved") + formatSaved(entry.savedAt);
+    item.querySelector("h3").textContent = d.title;
+    item.querySelector(".facts").textContent = d.facts;
+    item.querySelector(".facts").hidden = !d.facts;
+    item.querySelector("summary").textContent = t("fullMsg");
+    item.querySelector(".bubble").innerHTML = whatsAppToHtml(entry.message || "");
+    var copyBtn = item.querySelector(".copy");
+    copyBtn.textContent = t("copy");
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(entry.message).then(function () { copyBtn.textContent = t("copied"); });
+      }
+    });
+    var share = item.querySelector(".share");
+    share.textContent = t("share");
+    share.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(entry.message || "");
+    box.appendChild(item);
+  });
+}
+
+function drawAll() { drawStatic(); drawTabs(); drawChips(); drawList(); }
+
+// =====================================================================
+// LOADING
+// =====================================================================
+
+function fillYears(years, selected) {
+  var sel = el("year");
+  sel.innerHTML = "";
+  years.forEach(function (y) {
+    var o = document.createElement("option");
+    o.value = y; o.textContent = y;
+    if (y === selected) { o.selected = true; }
+    sel.appendChild(o);
+  });
+}
+
+function getJson(url) {
+  return fetch(url, { cache: "no-store" }).then(function (r) {
+    if (r.status === 404) { return []; }
+    if (!r.ok) { throw new Error("HTTP " + r.status); }
+    return r.json();
+  });
+}
+
+function load(year) {
+  loadState = "loading";
+  drawAll();
+  var request;
+  if (API_URL) {
+    request = getJson(API_URL.replace(/\/+$/, "") + "/entries?year=" + year).then(function (res) {
+      if (!res.ok) { throw new Error(res.error || "failed"); }
+      fillYears(res.years, res.year);
+      return res;
+    });
+  } else {
+    var years = [];
+    for (var y = new Date().getFullYear(); y >= START_YEAR; y--) { years.push(y); }
+    fillYears(years, year);
+    request = Promise.all(SECTIONS.map(function (sec) {
+      return getJson("data/" + sec + "/" + year + ".json");
+    })).then(function (lists) {
+      return { marriage: lists[0], death: lists[1], other: lists[2] };
+    });
+  }
+  request.then(function (res) {
+    SECTIONS.forEach(function (sec) {
+      data[sec] = (Array.isArray(res[sec]) ? res[sec] : []).slice().sort(function (a, b) {
+        return String(b.savedAt).localeCompare(String(a.savedAt));
+      });
+    });
+    loadState = "ready";
+    drawAll();
+  }, function () {
+    loadState = "failed";
+    drawAll();
+  });
+}
+
+el("langHi").addEventListener("click", function () { lang = "hi"; try { localStorage.setItem("samajLang", lang); } catch (e) {} drawAll(); });
+el("langEn").addEventListener("click", function () { lang = "en"; try { localStorage.setItem("samajLang", lang); } catch (e) {} drawAll(); });
+el("search").addEventListener("input", drawList);
+el("year").addEventListener("change", function () { load(parseInt(el("year").value, 10)); });
+
+load(new Date().getFullYear());
+</script>
+</body>
+</html>
