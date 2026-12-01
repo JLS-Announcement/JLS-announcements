@@ -1693,6 +1693,7 @@ function buildStyledText(data) {
   pushSection(lines, "", [
     rowLine("👤", label("उम्र", "Age"), data.age ? data.age + " " + word("years") : ""),
     rowLine("👨‍👩‍👦", label("खानदान", "Family"), data.kind === "inteqal" ? data.family : ""),
+    rowLine("🤲", label("इंतक़ाल की वजह", "Cause of passing"), data.kind === "inteqal" ? data.cause : ""),
     rowLine("📍", label("शहर", "City"), cityLine(data)),
     rowLine("📅", label("तारीख", "Date"), dateWithDay(data.date)),
     rowLine("🏠", label("पता", "Address"), data.address)
