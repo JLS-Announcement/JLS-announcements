@@ -9,7 +9,7 @@
 <meta property="og:title" content="जयपुरी लुहार समाज">
 <meta property="og:description" content="खबर इंतक़ाल, दुआ की दरख़्वास्त, लगन/शादी और मीटिंग की सूचना भेजें">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Noto+Serif+Devanagari:wght@400;600;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Noto+Serif+Devanagari:wght@400;600;700&family=Amiri:wght@400;700&family=Great+Vibes&display=swap">
 <style>
 /* ==================================================================== */
 /* STYLES — CONTENTS
@@ -459,7 +459,7 @@ details { min-width: 0; }
     </section>
   </div>
 
-  <p class="note" style="text-align:center">Version 20<a id="recordsLink" href="records.html" style="color:var(--accent)" hidden></a></p>
+  <p class="note" style="text-align:center">Version 23<a id="recordsLink" href="records.html" style="color:var(--accent)" hidden></a></p>
 
   <!-- ===================== DUA KI DARKHAST (request for dua) ===================== -->
   <div id="duaSection" class="stack" hidden>
@@ -578,6 +578,10 @@ details { min-width: 0; }
         <label for="m_kind" data-t="kindLabel"></label>
         <select id="m_kind"></select>
       </div>
+      <div class="field" data-kind="shaadi">
+        <label for="m_side" data-t="sideLabel"></label>
+        <select id="m_side"></select>
+      </div>
       <label class="switch" data-kind="shaadi"><input type="checkbox" id="m_bismillah"> <span data-t="bismillahLabel"></span></label>
       <div class="grid2">
         <div class="field" id="w_m_date">
@@ -610,6 +614,10 @@ details { min-width: 0; }
       <div class="field" data-kind="shaadi">
         <label for="m_nikahPlace"><span data-t="nikahPlaceLabel"></span> <span class="opt" data-t="optional"></span></label>
         <input id="m_nikahPlace" data-ph="nikahPlacePh">
+      </div>
+      <div class="field" data-kind="shaadi">
+        <label for="m_nikahAddress"><span data-t="nikahAddressLabel"></span> <span class="opt" data-t="optional"></span></label>
+        <input id="m_nikahAddress" data-ph="nikahAddressPh">
       </div>
     </div>
 
@@ -663,6 +671,60 @@ details { min-width: 0; }
       </div>
     </div>
 
+    <div class="card" data-kind="shaadi" data-side="dulha">
+      <h2><span data-t="secMehndi"></span> <span class="opt" data-t="optional"></span></h2>
+      <div class="grid2">
+        <div class="field">
+          <label for="m_mehndiDate" data-t="mehndiDateLabel"></label>
+          <input id="m_mehndiDate" type="date">
+        </div>
+        <div class="field">
+          <label for="m_mehndiTime" data-t="mehndiTimeLabel"></label>
+          <input id="m_mehndiTime" type="time">
+        </div>
+      </div>
+      <div class="field">
+        <label for="m_mehndiAddress" data-t="mehndiAddressLabel"></label>
+        <input id="m_mehndiAddress" data-ph="functionAddressPh">
+      </div>
+    </div>
+
+    <div class="card" data-kind="shaadi" data-side="dulha">
+      <h2><span data-t="secMel"></span> <span class="opt" data-t="optional"></span></h2>
+      <div class="grid2">
+        <div class="field">
+          <label for="m_melDate" data-t="melDateLabel"></label>
+          <input id="m_melDate" type="date">
+        </div>
+        <div class="field">
+          <label for="m_melTime" data-t="melTimeLabel"></label>
+          <input id="m_melTime" type="time">
+        </div>
+      </div>
+      <div class="field">
+        <label for="m_melAddress" data-t="melAddressLabel"></label>
+        <input id="m_melAddress" data-ph="functionAddressPh">
+      </div>
+    </div>
+
+    <div class="card" data-kind="shaadi" data-side="dulha">
+      <h2><span data-t="secWalima"></span> <span class="opt" data-t="optional"></span></h2>
+      <div class="grid2">
+        <div class="field">
+          <label for="m_walimaDate" data-t="walimaDateLabel"></label>
+          <input id="m_walimaDate" type="date">
+        </div>
+        <div class="field">
+          <label for="m_walimaTime" data-t="walimaTimeLabel"></label>
+          <input id="m_walimaTime" type="time">
+        </div>
+      </div>
+      <div class="field">
+        <label for="m_walimaAddress" data-t="walimaAddressLabel"></label>
+        <input id="m_walimaAddress" data-ph="functionAddressPh">
+      </div>
+    </div>
+
     <div class="card" data-kind="shaadi">
       <h2 data-t="secGroom"></h2>
       <div class="field" id="w_m_groom">
@@ -677,17 +739,21 @@ details { min-width: 0; }
 
     <div class="card" data-kind="shaadi">
       <h2><span data-t="secExtra"></span> <span class="opt" data-t="optional"></span></h2>
-      <div class="field">
+      <div class="field" data-side="dulhan">
         <label for="m_bigBhatthi" data-t="bigBhatthiLabel"></label>
         <input id="m_bigBhatthi" data-ph="bigBhatthiPh">
       </div>
-      <div class="field">
+      <div class="field" data-side="dulhan">
         <label for="m_bhatthi" data-t="bhatthiLabel"></label>
         <input id="m_bhatthi" data-ph="bhatthiPh">
       </div>
-      <div class="field">
+      <div class="field" data-side="dulhan">
         <label for="m_baratFrom" data-t="baratFromLabel"></label>
         <input id="m_baratFrom" data-ph="baratFromPh">
+      </div>
+      <div class="field" data-side="dulha">
+        <label for="m_baratTo" data-t="baratToLabel"></label>
+        <input id="m_baratTo" data-ph="baratToPh">
       </div>
       <div class="grid2">
         <div class="field">
@@ -699,7 +765,7 @@ details { min-width: 0; }
           <input id="m_baratTime" type="time">
         </div>
       </div>
-      <div class="field">
+      <div class="field" data-side="dulhan">
         <label for="m_peravani" data-t="peravaniLabel"></label>
         <input id="m_peravani" data-ph="peravaniPh">
       </div>
@@ -740,7 +806,18 @@ details { min-width: 0; }
     <section>
       <div class="step" data-t="stepSend"></div>
       <div class="card">
-        <div class="bubble" id="marriageText"></div>
+        <div class="field">
+          <span style="font-weight:600" data-dt="sendModeLabel"></span>
+          <div class="seg" role="group">
+            <button type="button" id="m_modeCard" aria-pressed="false" data-dt="modeCard"></button>
+            <button type="button" id="m_modeStyled" aria-pressed="true" data-dt="modeStyled"></button>
+          </div>
+        </div>
+        <div class="card-preview" id="m_cardPreview" hidden><canvas id="marriageCanvas" width="1080" height="1620" aria-label="Card preview"></canvas></div>
+        <details id="m_textDetails" open>
+          <summary data-dt="viewText"></summary>
+          <div class="bubble" id="marriageText"></div>
+        </details>
         <div class="err" id="marriageErr" hidden></div>
         <button class="btn btn-primary" type="button" id="sendMarriage" data-t="sendBtn"></button>
         <div class="note" id="marriageNote"></div>
@@ -1635,8 +1712,6 @@ function label(hindiText, englishText) {
 //   *bold*   _italic_   "> " at line start = bar on the left
 // Background colours and side borders are not possible in WhatsApp text.
 
-var FRAME_TOP = "┏━━━━━━━━━━━━━━━━━━━┓";
-var FRAME_BOTTOM = "┗━━━━━━━━━━━━━━━━━━━┛";
 var FOOTER_LINE = "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄";
 
 // One row of the message: "> *Label:* value". Empty values are skipped.
@@ -1648,9 +1723,7 @@ function rowLine(icon, name, value) {
 }
 
 function framedHeading(lines, headingText) {
-  lines.push(FRAME_TOP);
-  lines.push("      " + headingText);
-  lines.push(FRAME_BOTTOM);
+  lines.push("*" + headingText + "*");
 }
 
 function sectionHeading(icon, name) {
@@ -2087,7 +2160,9 @@ function drawStar(ctx, cx, cy, outer, inner) {
 
 
 // Top of the card: crescent and star, the dua in Arabic, and its reading.
-function drawTopBlessing(ctx) {
+function drawTopBlessing(ctx, arabicText, readingText) {
+  arabicText = arabicText || "إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ";
+  readingText = readingText || word("duaFull");
   var moonX = CENTER_X - 6;
   var moonY = 118;
   ctx.save();
@@ -2107,11 +2182,11 @@ function drawTopBlessing(ctx) {
   ctx.direction = "rtl";
   setFont(ctx, "700", 42, FONT_ARABIC);
   ctx.fillStyle = COL.ink;
-  drawText(ctx, "إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ", CENTER_X, 222);
+  drawText(ctx, arabicText, CENTER_X, 222);
   ctx.direction = "ltr";
   setFont(ctx, "400", 24, FONT_HINDI);
   ctx.fillStyle = COL.muted;
-  drawText(ctx, word("duaFull"), CENTER_X, 268);
+  drawText(ctx, readingText, CENTER_X, 268);
   drawDivider(ctx, CENTER_X, 304, 120);
 }
 
@@ -2835,8 +2910,6 @@ for (var di = 0; di < deathInputs.length; di++) {
 // Settings and dropdown lists
 // ---------------------------------------------------------------------
 
-// The line of hands at the very top of the message. Make it shorter if it wraps on small phones.
-var DUA_DECORATION = "🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲🤲";
 
 // How the person is: value, Hindi text, English text.
 var CONDITION_OPTIONS = [
@@ -3050,7 +3123,7 @@ function duaSentence(data) {
 }
 
 function buildDuaText(data) {
-  var lines = [DUA_DECORATION, "", "*🤲 " + pw("title") + " 🤲*"];
+  var lines = ["*🤲 " + pw("title") + " 🤲*"];
   if (data.date) { lines.push(""); lines.push("*" + dateWithDay(data.date) + "*"); }
   if (data.city) { lines.push(""); lines.push("🛣️ *" + cityLine(data) + "* 🛣️"); }
 
@@ -3157,13 +3230,33 @@ var MARRIAGE_KIND_OPTIONS = [
   ["shaadi", "शादी — निकाह, बारात वग़ैरह की पूरी सूचना", "Shaadi — full details of nikah, barat etc."]
 ];
 
-// The two decoration lines at the top of the Lagan message.
-var LAGAN_TOP_LINES = ["☪️🔴☪️🔴☪️🔴☪️", "🌹💐🌷♥️🪴💐🌹"];
+var SIDE_OPTIONS = [
+  ["dulhan", "दुल्हन की तरफ़ से (लड़की वाले)", "Bride's side"],
+  ["dulha", "दूल्हे की तरफ़ से (लड़के वाले)", "Groom's side"]
+];
 
 var MT = {
   hi: {
     secBasic: "लगन / शादी की जानकारी",
     kindLabel: "क्या भेजना है",
+    sideLabel: "किस तरफ़ की सूचना",
+    nikahAddressLabel: "निकाह का पता",
+    nikahAddressPh: "उदाहरण: नूरे मोहम्मदी सोसायटी हॉल, चौकड़ी बालापीर रोड, मोडासा",
+    functionAddressPh: "उदाहरण: स्वामीनारायण मंदिर के सामने, अल्लाह नगर वास",
+    secMehndi: "मेहंदी",
+    mehndiDateLabel: "मेहंदी की तारीख",
+    mehndiTimeLabel: "मेहंदी का वक़्त",
+    mehndiAddressLabel: "मेहंदी का पता",
+    secMel: "मेल",
+    melDateLabel: "मेल की तारीख",
+    melTimeLabel: "मेल का वक़्त",
+    melAddressLabel: "मेल का पता",
+    secWalima: "वलीमा",
+    walimaDateLabel: "वलीमा की तारीख",
+    walimaTimeLabel: "वलीमा का वक़्त",
+    walimaAddressLabel: "वलीमा का पता",
+    baratToLabel: "बारात कहाँ जाएगी",
+    baratToPh: "उदाहरण: मोडासा, गुजरात",
     bismillahLabel: "ऊपर बिस्मिल्लाह और सलाम लिखें",
     dateLabel: "शादी की तारीख",
     nikahTimeLabel: "निकाह का वक़्त",
@@ -3207,10 +3300,10 @@ var MT = {
     haldiAddressPh: "उदाहरण: स्वामीनारायण मंदिर के सामने, अल्लाह नगर वास",
     noteLabel: "नोट",
     notePh: "उदाहरण: ये शादी मोडासा इजलास के क़ानून के मुताबिक़ होगी",
-    secExtra: "भत्थी, बारात और पेरावनी",
-    bigBhatthiLabel: "बड़ी भत्थी",
+    secExtra: "बारात, भथ्थी और नोट",
+    bigBhatthiLabel: "बडभथ्थी",
     bigBhatthiPh: "उदाहरण: खेड़ब्रह्मा, गुजरात — आलम जी किशनपुरा के अगवान",
-    bhatthiLabel: "भत्थी",
+    bhatthiLabel: "भथ्थी",
     bhatthiPh: "उदाहरण: मोडासा, गुजरात — आसिफ जी खेतड़ी के अगवान",
     baratFromLabel: "बारात कहाँ से आएगी",
     baratFromPh: "उदाहरण: पुंसरी",
@@ -3243,6 +3336,24 @@ var MT = {
   en: {
     secBasic: "Lagan / marriage details",
     kindLabel: "What to send",
+    sideLabel: "Which side is this notice for",
+    nikahAddressLabel: "Nikah address",
+    nikahAddressPh: "Example: Noor-e-Mohammadi Society Hall, Chowkdi Balapir Road, Modasa",
+    functionAddressPh: "Example: In front of Swaminarayan Mandir, Allah Nagar Vas",
+    secMehndi: "Mehndi",
+    mehndiDateLabel: "Mehndi date",
+    mehndiTimeLabel: "Mehndi time",
+    mehndiAddressLabel: "Mehndi address",
+    secMel: "Mel",
+    melDateLabel: "Mel date",
+    melTimeLabel: "Mel time",
+    melAddressLabel: "Mel address",
+    secWalima: "Walima",
+    walimaDateLabel: "Walima date",
+    walimaTimeLabel: "Walima time",
+    walimaAddressLabel: "Walima address",
+    baratToLabel: "Where the barat will go",
+    baratToPh: "Example: Modasa, Gujarat",
     bismillahLabel: "Write Bismillah and Salaam at the top",
     dateLabel: "Wedding date",
     nikahTimeLabel: "Nikah time",
@@ -3286,8 +3397,8 @@ var MT = {
     haldiAddressPh: "Example: In front of Swaminarayan Mandir, Allah Nagar Vas",
     noteLabel: "Note",
     notePh: "Example: This wedding will follow the rules of the Modasa Ijlas",
-    secExtra: "Bhatthi, Barat and Peravani",
-    bigBhatthiLabel: "Bari Bhatthi",
+    secExtra: "Barat, Bhatthi and Note",
+    bigBhatthiLabel: "Bad Bhatthi",
     bigBhatthiPh: "Example: Khedbrahma, Gujarat — Alamji, Agwan of Kishanpura",
     bhatthiLabel: "Bhatthi",
     bhatthiPh: "Example: Modasa, Gujarat — Asifji, Agwan of Khetdi",
@@ -3329,26 +3440,30 @@ function mt(key) {
 var MW = {
   hi: {
     title: "जश्ने ए शादी",
-    haldi: "हल्दी", nikah: "निकाह", note: "नोट", barat: "बारात",
+    haldi: "हल्दी", mehndi: "मेहंदी", mel: "मेल", walima: "वलीमा", weds: "हमराह", nikah: "निकाह", note: "नोट", barat: "बारात",
+    cardClosing: "इन शा अल्लाह। आप सब से शिरकत की गुज़ारिश है।",
+    blessing: "दोनों परिवारों की दुआओं के साथ",
     laganTitle: "खबर इत्तेला",
     lagan: "लगन",
     by: "बाय",
     bismillah: "बिस्मिल्लाह हिर्रहमा निर्रहीम",
     salam: "अस्सलामु अलैकुम",
     venue: "शादी मुकाम", bride: "दुल्हन", groom: "दूल्हा",
-    bigBhatthi: "बड़ी भत्थी", bhatthi: "भत्थी", peravani: "पेरावनी",
+    bigBhatthi: "बडभथ्थी", bhatthi: "भथ्थी", peravani: "पेरावनी",
     arakin: "अराकिन", muntazir: "आपकी आमद के मुन्तज़िर"
   },
   en: {
     title: "Jashn-e-Shaadi",
-    haldi: "Haldi", nikah: "Nikah", note: "Note", barat: "Barat",
+    haldi: "Haldi", mehndi: "Mehndi", mel: "Mel", walima: "Walima", weds: "weds", nikah: "Nikah", note: "Note", barat: "Barat",
+    cardClosing: "In sha Allah. You are all requested to attend.",
+    blessing: "WITH THE BLESSINGS OF OUR FAMILIES",
     laganTitle: "Khabar Ittela",
     lagan: "Lagan",
     by: "By",
     bismillah: "Bismillah hir-Rahman nir-Raheem",
     salam: "Assalamu Alaikum",
     venue: "Venue", bride: "Bride", groom: "Groom",
-    bigBhatthi: "Bari Bhatthi", bhatthi: "Bhatthi", peravani: "Peravani",
+    bigBhatthi: "Bad Bhatthi", bhatthi: "Bhatthi", peravani: "Peravani",
     arakin: "Arakin", muntazir: "Waiting for your presence"
   }
 };
@@ -3367,18 +3482,30 @@ function applyMarriageLanguage() {
   for (var k = 0; k < withPlaceholder.length; k++) {
     withPlaceholder[k].placeholder = mt(withPlaceholder[k].getAttribute("data-ph"));
   }
+  var sharedTexts = document.querySelectorAll("#marriageSection [data-dt]");
+  for (var d = 0; d < sharedTexts.length; d++) {
+    sharedTexts[d].textContent = dt(sharedTexts[d].getAttribute("data-dt"));
+  }
   fillSelect(getById("m_kind"), MARRIAGE_KIND_OPTIONS);
+  fillSelect(getById("m_side"), SIDE_OPTIONS);
   fillSelect(getById("m_state"), STATE_OPTIONS);
   refreshDistricts("m_state", "m_district", "g_m_district");
   applyMarriageKind();
 }
 
-// Shows only the parts that belong to the chosen kind (Lagan or Shaadi).
+// Shows only the parts that belong to the chosen kind (Lagan or Shaadi)
+// and, for Shaadi, to the chosen side (bride's side or groom's side).
 function applyMarriageKind() {
   var kind = readInput("m_kind") || "lagan";
-  var parts = document.querySelectorAll("#marriageSection [data-kind]");
+  var side = readInput("m_side") || "dulhan";
+  var parts = document.querySelectorAll("#marriageSection [data-kind], #marriageSection [data-side]");
   for (var i = 0; i < parts.length; i++) {
-    parts[i].hidden = parts[i].getAttribute("data-kind") !== kind;
+    var wantedKind = parts[i].getAttribute("data-kind");
+    var wantedSide = parts[i].getAttribute("data-side");
+    var hide = false;
+    if (wantedKind && wantedKind !== kind) { hide = true; }
+    if (wantedSide && (kind !== "shaadi" || wantedSide !== side)) { hide = true; }
+    parts[i].hidden = hide;
   }
 }
 
@@ -3390,6 +3517,18 @@ function readMarriageData() {
   var stateKey = readInput("m_state");
   return {
     kind: readInput("m_kind") || "lagan",
+    side: readInput("m_side") || "dulhan",
+    nikahAddress: readInput("m_nikahAddress"),
+    mehndiDate: readInput("m_mehndiDate"),
+    mehndiTime: readInput("m_mehndiTime"),
+    mehndiAddress: readInput("m_mehndiAddress"),
+    melDate: readInput("m_melDate"),
+    melTime: readInput("m_melTime"),
+    melAddress: readInput("m_melAddress"),
+    walimaDate: readInput("m_walimaDate"),
+    walimaTime: readInput("m_walimaTime"),
+    walimaAddress: readInput("m_walimaAddress"),
+    baratTo: readInput("m_baratTo"),
     bismillah: getById("m_bismillah").checked,
     date: readInput("m_date"),
     nikahTime: readInput("m_nikahTime"),
@@ -3475,7 +3614,7 @@ function laganSentence(data) {
 
 // The Lagan message ("Khabar Ittela"): the wedding date is fixed and the Lagan goes to the groom's family.
 function buildLaganText(data) {
-  var lines = [LAGAN_TOP_LINES[0], LAGAN_TOP_LINES[1], "⭐ *" + mw("laganTitle") + "* ⭐"];
+  var lines = ["⭐ *" + mw("laganTitle") + "* ⭐"];
   if (data.city) { lines.push("*" + cityLine(data) + "*"); }
   var timing = eventTiming(data.date, "", data.nikahTime);
   if (timing) { lines.push("🟢 *" + timing + "* 🟢"); }
@@ -3503,21 +3642,36 @@ function buildMarriageText(data) {
   return buildShaadiText(data);
 }
 
-// "*मंगलवार 17/11/2026* को दोपहर 4 बजे। इन शा अल्लाह।"
-function haldiSentence(data) {
-  var when = dateWithDay(data.haldiDate);
-  var time = timeInWords(data.haldiTime);
-  if (!when && !time) { return ""; }
+// "*मंगलवार 17/11/2026* को दोपहर 4 बजे इन शा अल्लाह।" (used for haldi, mehndi and walima)
+function eventSentence(dateIso, time) {
+  var when = dateWithDay(dateIso);
+  var timeText = timeInWords(time);
+  if (!when && !timeText) { return ""; }
   if (currentLang === "en") {
-    return joinFilled([when ? "*" + when + "*" : "", time ? "at *" + time + "*" : ""], " ") + ". In sha Allah.";
+    return joinFilled([when ? "*" + when + "*" : "", timeText ? "at *" + timeText + "*" : ""], " ") + ". In sha Allah.";
   }
-  return joinFilled([when ? "*" + when + "* को" : "", time ? "*" + time + "*" : ""], " ") + " इन शा अल्लाह।";
+  return joinFilled([when ? "*" + when + "* को" : "", timeText ? "*" + timeText + "*" : ""], " ") + " इन शा अल्लाह।";
 }
 
-// "<bride family> *🌹 <bride> 🌹* की शादी की तारीख *18/11/2026, बुधवार* को मुकर्रर की गई है।"
+// "<family> *🌹 <name> 🌹*"
+function whoWithRose(family, name) {
+  return joinFilled([family, name ? "*🌹 " + name + " 🌹*" : ""], " ");
+}
+
+// Bride's side: "<bride family> *🌹 <bride> 🌹* की शादी की तारीख *18/11/2026, बुधवार* को मुकर्रर की गई है।"
+// Groom's side: "<groom family> *🌹 <groom> 🌹* की शादी <bride> (<bride family>) के साथ *18/11/2026, बुधवार* को मुकर्रर की गई है।"
 function nikahSentence(data) {
-  var who = joinFilled([data.brideFamily, data.bride ? "*🌹 " + data.bride + " 🌹*" : ""], " ");
   var when = dateWithDay(data.date);
+  if (data.side === "dulha") {
+    var groomWho = whoWithRose(data.groomFamily, data.groom);
+    if (!groomWho) { return ""; }
+    var brideWho = joinFilled([data.bride, data.brideFamily ? "(" + data.brideFamily + ")" : ""], " ");
+    if (currentLang === "en") {
+      return "The wedding of " + groomWho + (brideWho ? " with " + brideWho : "") + " is fixed" + (when ? " for *" + when + "*" : "") + ".";
+    }
+    return groomWho + " की शादी" + (brideWho ? " " + brideWho + " के साथ" : "") + (when ? " *" + when + "* को" : "") + " मुकर्रर की गई है।";
+  }
+  var who = whoWithRose(data.brideFamily, data.bride);
   if (!who) { return ""; }
   if (currentLang === "en") {
     return "The wedding date of " + who + " is fixed" + (when ? " for *" + when + "*" : "") + ".";
@@ -3525,15 +3679,29 @@ function nikahSentence(data) {
   return who + " की शादी की तारीख" + (when ? " *" + when + "* को" : "") + " मुकर्रर की गई है।";
 }
 
-// "<barat from> <groom family> *🌹 <groom> 🌹* की बारात आएगी। इन शा अल्लाह।"
+// Bride's side: "<barat from> <groom family> *🌹 <groom> 🌹* की बारात आएगी। इन शा अल्लाह।"
+// Groom's side: "<groom family> *🌹 <groom> 🌹* की बारात <barat to> जाएगी। इन शा अल्लाह।"
 function baratSentence(data) {
+  var timing = eventTiming(data.baratDate, "", data.baratTime);
+  if (data.side === "dulha") {
+    var groomWho = whoWithRose(data.groomFamily, data.groom);
+    if (!groomWho) { return ""; }
+    if (currentLang === "en") {
+      return "The barat of " + groomWho + " will go" + (data.baratTo ? " to " + data.baratTo : "") + (timing ? " on *" + timing + "*" : "") + ". In sha Allah.";
+    }
+    return groomWho + " की बारात" + (timing ? " *" + timing + "* को" : "") + (data.baratTo ? " " + data.baratTo : "") + " जाएगी। इन शा अल्लाह।";
+  }
   var who = joinFilled([data.baratFrom, data.groomFamily, data.groom ? "*🌹 " + data.groom + " 🌹*" : ""], " ");
   if (!who) { return ""; }
-  var timing = eventTiming(data.baratDate, "", data.baratTime);
   if (currentLang === "en") {
     return "The barat of " + who + (timing ? " will arrive on *" + timing + "*" : " will arrive") + ". In sha Allah.";
   }
   return who + " की" + (timing ? " *" + timing + "* को" : "") + " आएगी। इन शा अल्लाह।";
+}
+
+// The address of the Nikah: the special Nikah address, otherwise the general address.
+function nikahAddressOf(data) {
+  return data.nikahAddress || data.address;
 }
 
 // One titled block: "*🟡 हल्दी 🟡*" followed by its lines (skipped when there is nothing to show).
@@ -3546,34 +3714,51 @@ function pushTitledBlock(lines, title, bodyLines) {
   for (var i = 0; i < filled.length; i++) { lines.push(filled[i]); }
 }
 
-// The Shaadi message ("Jashn-e-Shaadi"): haldi, nikah, bhatthi, note, barat, arakin.
+// A function (haldi, mehndi, walima): date and time sentence plus its address.
+function pushFunctionBlock(lines, title, dateIso, time, address) {
+  pushTitledBlock(lines, title, [
+    eventSentence(dateIso, time),
+    rowLine("📍", label("पता", "Address"), address)
+  ]);
+}
+
+// The Shaadi message ("Jashn-e-Shaadi").
+// Bride's side: haldi, nikah, bad bhatthi, bhatthi, note, barat, arakin.
+// Groom's side: haldi, mehndi, nikah, barat, walima, note, arakin.
 function buildShaadiText(data) {
-  var lines = [LAGAN_TOP_LINES[0], LAGAN_TOP_LINES[1], "", "*☪️🌹💐 " + mw("title") + " 🌹💐☪️*"];
+  var groomSide = data.side === "dulha";
+  var lines = ["*☪️🌹💐 " + mw("title") + " 🌹💐☪️*"];
   if (data.bismillah) {
     lines.push("_" + mw("bismillah") + "_");
     lines.push("_" + mw("salam") + "_");
   }
   if (data.city) { lines.push(""); lines.push("*_" + cityLine(data) + "_*"); }
 
-  pushTitledBlock(lines, "🟡 " + mw("haldi") + " 🟡", [
-    haldiSentence(data),
-    rowLine("📍", label("पता", "Address"), data.haldiAddress)
-  ]);
+  pushFunctionBlock(lines, "🟡 " + mw("haldi") + " 🟡", data.haldiDate, data.haldiTime, data.haldiAddress);
+  if (groomSide) {
+    pushFunctionBlock(lines, "🟡 " + mw("mehndi") + " 🟡", data.mehndiDate, data.mehndiTime, data.mehndiAddress);
+    pushFunctionBlock(lines, "🟡 " + mw("mel") + " 🟡", data.melDate, data.melTime, data.melAddress);
+  }
 
-  var nikahWhere = nikahText(data);
   pushTitledBlock(lines, "❤️ " + mw("nikah") + " ❤️", [
     nikahSentence(data),
-    rowLine("🕌", label("निकाह", "Nikah"), nikahWhere),
+    rowLine("🕌", label("निकाह", "Nikah"), nikahText(data)),
     rowLine("🏛", label("मुकाम", "Venue"), data.venue),
-    rowLine("📍", label("पता", "Address"), data.address)
+    rowLine("📍", label("पता", "Address"), nikahAddressOf(data))
   ]);
 
-  pushTitledBlock(lines, "🟡 " + mw("bigBhatthi") + " 🟡", [data.bigBhatthi]);
-  pushTitledBlock(lines, "🟢 " + mw("bhatthi") + " 🟢", [data.bhatthi]);
-  pushTitledBlock(lines, "♦️ " + mw("note") + " ♦️", [data.note]);
-  pushTitledBlock(lines, "❤️ " + mw("barat") + " ❤️", [baratSentence(data)]);
-  if (data.peravani) {
-    pushTitledBlock(lines, "🎁 " + mw("peravani") + " 🎁", [data.peravani]);
+  if (!groomSide) {
+    pushTitledBlock(lines, "🟡 " + mw("bigBhatthi") + " 🟡", [data.bigBhatthi]);
+    pushTitledBlock(lines, "🟢 " + mw("bhatthi") + " 🟢", [data.bhatthi]);
+    pushTitledBlock(lines, "♦️ " + mw("note") + " ♦️", [data.note]);
+    pushTitledBlock(lines, "❤️ " + mw("barat") + " ❤️", [baratSentence(data)]);
+    if (data.peravani) {
+      pushTitledBlock(lines, "🎁 " + mw("peravani") + " 🎁", [data.peravani]);
+    }
+  } else {
+    pushTitledBlock(lines, "❤️ " + mw("barat") + " ❤️", [baratSentence(data)]);
+    pushFunctionBlock(lines, "🟢 " + mw("walima") + " 🟢", data.walimaDate, data.walimaTime, data.walimaAddress);
+    pushTitledBlock(lines, "♦️ " + mw("note") + " ♦️", [data.note]);
   }
 
   if (data.arakin.length > 0) {
@@ -3594,6 +3779,577 @@ function buildShaadiText(data) {
   return lines.join("\n");
 }
 
+
+// ---------------------------------------------------------------------
+// Card image for Lagan / Shaadi
+// ---------------------------------------------------------------------
+
+function plainText(text) {
+  return String(text || "").replace(/\*/g, "");
+}
+
+// A big name with the family text (smaller) under it. Returns the y of the last line.
+function drawCardPerson(ctx, name, family, y) {
+  var size = 66;
+  setFont(ctx, "700", size, FONT_HINDI);
+  while (trueWidth(ctx, name) > 860 && size > 46) {
+    size = size - 2;
+    setFont(ctx, "700", size, FONT_HINDI);
+  }
+  ctx.fillStyle = COL.ink;
+  y = drawWrappedCentered(ctx, name, CENTER_X, y, 860, size + 12) - (size + 12);
+  if (family) {
+    setFont(ctx, "400", 26, FONT_HINDI);
+    ctx.fillStyle = COL.muted;
+    y = drawWrappedCentered(ctx, family, CENTER_X, y + 46, 820, 38) - 38;
+  }
+  return y;
+}
+
+// A small gold title followed by lines of text (names and numbers).
+function drawCardList(ctx, title, items, y) {
+  if (items.length === 0) { return y; }
+  y = y + 48;
+  setFont(ctx, "600", 25, FONT_HINDI);
+  ctx.fillStyle = COL.goldDark;
+  ctx.textAlign = "center";
+  drawText(ctx, title, CENTER_X, y);
+  setFont(ctx, "400", 26, FONT_HINDI);
+  ctx.fillStyle = COL.muted;
+  y = y + 6;
+  for (var i = 0; i < items.length; i++) {
+    y = drawWrappedCentered(ctx, items[i], CENTER_X, y + 38, 760, 38) - 38;
+  }
+  return y;
+}
+
+// The gold label / dark value rows of the card: the functions of the wedding.
+function marriageCardRows(data) {
+  var rows = [];
+  var groomSide = data.side === "dulha";
+  function addRow(title, value) { if (value) { rows.push([title, value]); } }
+  function functionValue(dateIso, time, address) {
+    return joinFilled([eventTiming(dateIso, "", time), address], " — ");
+  }
+  if (data.kind === "lagan") {
+    addRow(mw("lagan"), data.laganTo);
+    return rows;
+  }
+  addRow(mw("haldi"), functionValue(data.haldiDate, data.haldiTime, data.haldiAddress));
+  if (groomSide) {
+    addRow(mw("mehndi"), functionValue(data.mehndiDate, data.mehndiTime, data.mehndiAddress));
+    addRow(mw("mel"), functionValue(data.melDate, data.melTime, data.melAddress));
+  }
+  var baratWhere = groomSide ? data.baratTo : data.baratFrom;
+  addRow(mw("barat"), joinFilled([eventTiming(data.baratDate, "", data.baratTime), baratWhere], " — "));
+  if (groomSide) { addRow(mw("walima"), functionValue(data.walimaDate, data.walimaTime, data.walimaAddress)); }
+  if (!groomSide) {
+    addRow(mw("bigBhatthi"), data.bigBhatthi);
+    addRow(mw("bhatthi"), data.bhatthi);
+    addRow(mw("peravani"), data.peravani);
+  }
+  addRow(mw("note"), data.note);
+  return rows;
+}
+
+function marriageDetailsBox(data) {
+  var place = joinFilled([data.nikahPlace, data.venue], ", ");
+  if (data.kind === "lagan") {
+    return {
+      title: mt("dateLabel"),
+      columns: [
+        { icon: "calendar", label: word("colDate"), value: dateWithDay(data.date) },
+        { icon: "clock", label: word("colTime"), value: timeInWords(data.nikahTime) },
+        { icon: "pin", label: word("colPlace"), value: data.city }
+      ],
+      bottom: data.address
+    };
+  }
+  return {
+    title: mw("nikah"),
+    columns: [
+      { icon: "calendar", label: word("colDate"), value: dateWithDay(data.date) },
+      { icon: "clock", label: word("colTime"), value: timeInWords(data.nikahTime) },
+      { icon: "pin", label: word("colPlace"), value: place || data.city }
+    ],
+    bottom: nikahAddressOf(data)
+  };
+}
+
+// ---------------------------------------------------------------------
+// Floral look of the marriage card (sage green, white peonies, cream ribbons)
+// ---------------------------------------------------------------------
+
+var FLORAL = {
+  ink: "#4f5b3e",
+  soft: "#6f7c5e",
+  line: "#7d8a6a"
+};
+var MONTH_NAMES = {
+  hi: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+  en: ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"]
+};
+var FONT_NAMES_SCRIPT = '"Great Vibes", "Noto Serif Devanagari", "Nirmala UI", "Mangal", cursive';
+var LEAF_COLORS = ["#9fb09d", "#b8c4b4", "#c9d2c6", "#8aa088", "#aebcaa"];
+var floralSeed = 7;
+
+// A repeatable "random" number, so the card looks the same every time it is drawn.
+function floralRandom() {
+  floralSeed = (floralSeed * 16807) % 2147483647;
+  return floralSeed / 2147483647;
+}
+
+function drawLeaf(ctx, x, y, length, width, angle, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(length * 0.5, -width, length, 0);
+  ctx.quadraticCurveTo(length * 0.5, width, 0, 0);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(length * 0.9, 0);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// A small fan of grey-green leaves.
+function drawLeafSpray(ctx, x, y, direction, size) {
+  for (var i = 0; i < 7; i++) {
+    var angle = direction + (i - 3) * 0.34 + (floralRandom() - 0.5) * 0.2;
+    var length = size * (0.7 + floralRandom() * 0.5);
+    var color = LEAF_COLORS[Math.floor(floralRandom() * LEAF_COLORS.length)];
+    drawLeaf(ctx, x, y, length, length * 0.2, angle, color);
+  }
+}
+
+function drawPeony(ctx, cx, cy, radius) {
+  var rings = [[9, 0.62, 0.62], [7, 0.46, 0.55], [6, 0.3, 0.46], [5, 0.15, 0.36]];
+  for (var r = 0; r < rings.length; r++) {
+    var count = rings[r][0];
+    var distance = radius * rings[r][1];
+    var petal = radius * rings[r][2];
+    var shift = floralRandom() * 1.5;
+    for (var i = 0; i < count; i++) {
+      var angle = shift + i * Math.PI * 2 / count;
+      var px = cx + Math.cos(angle) * distance;
+      var py = cy + Math.sin(angle) * distance;
+      var gradient = ctx.createRadialGradient(px, py, 1, px, py, petal);
+      gradient.addColorStop(0, "#f3ecd8");
+      gradient.addColorStop(1, "#fdfbf4");
+      ctx.beginPath();
+      ctx.ellipse(px, py, petal * 0.78, petal * 0.58, angle, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(190, 176, 140, 0.45)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+  ctx.fillStyle = "#e3c565";
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius * 0.1, 0, Math.PI * 2);
+  ctx.fill();
+  for (var d = 0; d < 9; d++) {
+    ctx.fillStyle = "#c9a640";
+    ctx.beginPath();
+    ctx.arc(cx + (floralRandom() - 0.5) * radius * 0.26, cy + (floralRandom() - 0.5) * radius * 0.26, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// A cream ribbon that curls in from the left edge (it is mirrored for the right edge).
+function drawRibbon(ctx, y) {
+  var paths = [[30, "#e6d3a8"], [22, "#f1e4c4"], [8, "#fbf3e0"]];
+  for (var i = 0; i < paths.length; i++) {
+    ctx.lineWidth = paths[i][0];
+    ctx.strokeStyle = paths[i][1];
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-30, y);
+    ctx.bezierCurveTo(150, y + 10, 230, y + 90, 120, y + 150);
+    ctx.bezierCurveTo(30, y + 200, 90, y + 250, 180, y + 280);
+    ctx.stroke();
+  }
+}
+
+// A thin gold twig with tiny buds.
+function drawTwig(ctx, x, y, angle, length) {
+  ctx.strokeStyle = "rgba(190, 160, 90, 0.7)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+  ctx.stroke();
+  for (var i = 1; i <= 5; i++) {
+    var tx = x + Math.cos(angle) * length * i / 5 + (floralRandom() - 0.5) * 18;
+    var ty = y + Math.sin(angle) * length * i / 5 + (floralRandom() - 0.5) * 18;
+    ctx.fillStyle = "#fffdf6";
+    ctx.beginPath();
+    ctx.arc(tx, ty, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawFloralBackground(ctx, H) {
+  floralSeed = 7;
+  var W = CARD_W;
+  ctx.clearRect(0, 0, W, H);
+  var base = ctx.createLinearGradient(0, 0, 0, H);
+  base.addColorStop(0, "#edf1e8");
+  base.addColorStop(0.5, "#e2e9de");
+  base.addColorStop(1, "#e9eee4");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, W, H);
+
+  // soft watercolour patches
+  for (var p = 0; p < Math.ceil(H / 160); p++) {
+    var patchX = floralRandom() * W;
+    var patchY = floralRandom() * H;
+    var patchR = 160 + floralRandom() * 220;
+    var wash = ctx.createRadialGradient(patchX, patchY, 10, patchX, patchY, patchR);
+    wash.addColorStop(0, floralRandom() > 0.5 ? "rgba(150, 172, 150, 0.17)" : "rgba(255, 255, 255, 0.4)");
+    wash.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // leaves along both edges
+  for (var y = 60; y < H; y = y + 210) {
+    drawLeafSpray(ctx, -10, y, 0.05 + (floralRandom() - 0.5) * 0.5, 135);
+    drawLeafSpray(ctx, W + 10, y + 100, Math.PI - 0.05 + (floralRandom() - 0.5) * 0.5, 135);
+  }
+  for (var x = 80; x < W; x = x + 240) {
+    drawLeafSpray(ctx, x, -10, Math.PI / 2 + (floralRandom() - 0.5) * 0.4, 140);
+    drawLeafSpray(ctx, x + 90, H + 10, -Math.PI / 2 + (floralRandom() - 0.5) * 0.4, 140);
+  }
+
+  // ribbons on both edges, near the top
+  drawRibbon(ctx, 330);
+  ctx.save();
+  ctx.translate(W, 0);
+  ctx.scale(-1, 1);
+  drawRibbon(ctx, 330);
+  ctx.restore();
+
+  // peonies: top row, bottom row and a few along the sides
+  var topRow = [[95, 70, 92], [300, 22, 78], [540, 40, 118], [780, 22, 78], [985, 70, 92]];
+  for (var t = 0; t < topRow.length; t++) {
+    drawPeony(ctx, topRow[t][0], topRow[t][1], topRow[t][2]);
+    drawPeony(ctx, topRow[t][0], H - topRow[t][1], topRow[t][2]);
+  }
+  for (var side = 700; side < H - 360; side = side + 520) {
+    drawPeony(ctx, 15, side, 80);
+    drawPeony(ctx, W - 15, side + 140, 80);
+  }
+
+  // gold twigs with buds
+  for (var tw = 150; tw < H - 100; tw = tw + 230) {
+    drawTwig(ctx, 60, tw, -0.5, 150);
+    drawTwig(ctx, W - 60, tw + 110, Math.PI + 0.5, 150);
+  }
+}
+
+// "2026-10-16" -> day number, month name and year, as separate pieces.
+function dateParts(isoDate) {
+  var parts = isoDate.split("-");
+  return {
+    day: String(Number(parts[2])),
+    month: MONTH_NAMES[currentLang][Number(parts[1]) - 1],
+    year: parts[0]
+  };
+}
+
+// The big date block: "SUNDAY | 14 | AT 8AM" with the month above and the year below.
+function drawDateBlock(ctx, data, y) {
+  var parts = dateParts(data.date);
+  ctx.textAlign = "center";
+  ctx.fillStyle = FLORAL.ink;
+  setFont(ctx, "600", 32, FONT_HINDI);
+  drawText(ctx, parts.month, CENTER_X, y);
+  setFont(ctx, "700", 112, FONT_HINDI);
+  drawText(ctx, parts.day, CENTER_X, y + 118);
+  setFont(ctx, "400", 34, FONT_HINDI);
+  ctx.fillStyle = FLORAL.soft;
+  drawText(ctx, parts.year, CENTER_X, y + 172);
+
+  var weekday = dayNameOf(data.date);
+  var timeText = timeInWords(data.nikahTime);
+  var leftCenter = 270;
+  var rightCenter = CARD_W - 270;
+  ctx.strokeStyle = FLORAL.line;
+  ctx.lineWidth = 1.6;
+  var sides = [[leftCenter, weekday], [rightCenter, timeText]];
+  for (var i = 0; i < sides.length; i++) {
+    var centerX = sides[i][0];
+    ctx.beginPath();
+    ctx.moveTo(centerX - 130, y + 56);
+    ctx.lineTo(centerX + 130, y + 56);
+    ctx.moveTo(centerX - 130, y + 118);
+    ctx.lineTo(centerX + 130, y + 118);
+    ctx.stroke();
+    ctx.fillStyle = FLORAL.ink;
+    setFont(ctx, "700", 28, FONT_HINDI);
+    ctx.textAlign = "center";
+    if (sides[i][1]) { drawText(ctx, sides[i][1], centerX, y + 98); }
+  }
+  return y + 172;
+}
+
+// A small gold-green divider.
+function drawFloralDivider(ctx, y) {
+  ctx.strokeStyle = FLORAL.line;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(CENTER_X - 120, y);
+  ctx.lineTo(CENTER_X - 16, y);
+  ctx.moveTo(CENTER_X + 16, y);
+  ctx.lineTo(CENTER_X + 120, y);
+  ctx.stroke();
+  ctx.fillStyle = FLORAL.line;
+  ctx.beginPath();
+  ctx.moveTo(CENTER_X, y - 6);
+  ctx.lineTo(CENTER_X + 6, y);
+  ctx.lineTo(CENTER_X, y + 6);
+  ctx.lineTo(CENTER_X - 6, y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// A big name in script (Latin) or serif (Devanagari) with the family text under it.
+function drawFloralPerson(ctx, name, family, y) {
+  var isDevanagari = /[ऀ-ॿ]/.test(name);
+  var size = isDevanagari ? 70 : 104;
+  var weight = isDevanagari ? "700" : "400";
+  var fontFamily = isDevanagari ? FONT_HINDI : FONT_NAMES_SCRIPT;
+  setFont(ctx, weight, size, fontFamily);
+  while (trueWidth(ctx, name) > 740 && size > 44) {
+    size = size - 3;
+    setFont(ctx, weight, size, fontFamily);
+  }
+  ctx.fillStyle = FLORAL.ink;
+  y = drawWrappedCentered(ctx, name, CENTER_X, y, 740, size * 1.05) - size * 1.05;
+  if (family) {
+    setFont(ctx, "400", 25, FONT_HINDI);
+    ctx.fillStyle = FLORAL.soft;
+    y = drawWrappedCentered(ctx, family, CENTER_X, y + 44, 700, 36) - 36;
+  }
+  return y;
+}
+
+// "हल्दी: ..." rows and name lists in the floral colours.
+function drawFloralRow(ctx, title, value, y) {
+  setFont(ctx, "700", 27, FONT_HINDI);
+  ctx.fillStyle = FLORAL.ink;
+  ctx.textAlign = "center";
+  drawText(ctx, title, CENTER_X, y);
+  setFont(ctx, "400", 26, FONT_HINDI);
+  ctx.fillStyle = FLORAL.soft;
+  return drawWrappedCentered(ctx, value, CENTER_X, y + 38, 700, 36) + 6;
+}
+
+function drawFloralList(ctx, title, items, y) {
+  if (items.length === 0) { return y; }
+  y = y + 44;
+  setFont(ctx, "700", 25, FONT_HINDI);
+  ctx.fillStyle = FLORAL.ink;
+  ctx.textAlign = "center";
+  drawText(ctx, title, CENTER_X, y);
+  setFont(ctx, "400", 25, FONT_HINDI);
+  ctx.fillStyle = FLORAL.soft;
+  for (var i = 0; i < items.length; i++) {
+    y = drawWrappedCentered(ctx, items[i], CENTER_X, y + 36, 700, 36) - 36;
+  }
+  return y;
+}
+
+// Draws the whole marriage card and returns the y position where the content ends.
+function drawMarriageCard(ctx, data, H) {
+  drawFloralBackground(ctx, H);
+
+  // Bismillah
+  ctx.textAlign = "center";
+  ctx.direction = "rtl";
+  setFont(ctx, "700", 44, FONT_ARABIC);
+  ctx.fillStyle = FLORAL.ink;
+  drawText(ctx, "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", CENTER_X, 232);
+  ctx.direction = "ltr";
+  setFont(ctx, "400", 23, FONT_HINDI);
+  ctx.fillStyle = FLORAL.soft;
+  drawText(ctx, mw("bismillah"), CENTER_X, 274);
+
+  var y = 340;
+  setFont(ctx, "600", 31, FONT_HINDI);
+  ctx.fillStyle = FLORAL.ink;
+  drawText(ctx, data.kind === "lagan" ? mw("laganTitle") : mw("title"), CENTER_X, y);
+  setFont(ctx, "400", 23, FONT_HINDI);
+  ctx.fillStyle = FLORAL.soft;
+  y = y + 36;
+  drawText(ctx, mw("blessing"), CENTER_X, y);
+
+  var people = [];
+  if (data.kind === "lagan") {
+    people.push([data.bride || "—", data.brideFamily]);
+  } else if (data.side === "dulha") {
+    people.push([data.groom || "—", data.groomFamily]);
+    people.push([data.bride || "—", data.brideFamily]);
+  } else {
+    people.push([data.bride || "—", data.brideFamily]);
+    people.push([data.groom || "—", data.groomFamily]);
+  }
+  y = y + 110;
+  for (var p = 0; p < people.length; p++) {
+    if (p > 0) {
+      y = y + 54;
+      setFont(ctx, "400", 40, FONT_HINDI);
+      ctx.fillStyle = FLORAL.soft;
+      ctx.textAlign = "center";
+      drawText(ctx, currentLang === "en" ? "&" : mw("weds"), CENTER_X, y);
+      y = y + 96;
+    }
+    y = drawFloralPerson(ctx, people[p][0], people[p][1], y);
+  }
+
+  y = y + 62;
+  setFont(ctx, "400", 27, FONT_HINDI);
+  ctx.fillStyle = FLORAL.soft;
+  ctx.textAlign = "center";
+  y = drawWrappedCentered(ctx, data.kind === "lagan" ? plainText(laganSentence(data)) : mw("cardClosing"), CENTER_X, y, 700, 40) - 40;
+
+  if (data.date) {
+    y = y + 70;
+    y = drawDateBlock(ctx, data, y);
+  }
+
+  var placeLines = [];
+  if (data.kind === "shaadi") {
+    placeLines.push(joinFilled([data.nikahPlace, data.venue], ", "));
+    placeLines.push(nikahAddressOf(data));
+  } else {
+    placeLines.push(data.address);
+  }
+  placeLines.push(cityLine(data));
+  y = y + 40;
+  setFont(ctx, "700", 29, FONT_HINDI);
+  ctx.fillStyle = FLORAL.ink;
+  ctx.textAlign = "center";
+  for (var l = 0; l < placeLines.length; l++) {
+    if (placeLines[l]) {
+      y = drawWrappedCentered(ctx, placeLines[l], CENTER_X, y + 40, 700, 40) - 40;
+    }
+  }
+
+  var rows = marriageCardRows(data);
+  if (rows.length > 0) {
+    y = y + 26;
+    drawFloralDivider(ctx, y);
+    y = y + 34;
+    for (var r = 0; r < rows.length; r++) {
+      y = drawFloralRow(ctx, rows[r][0], rows[r][1], y + 12);
+    }
+    y = y - 36;
+  }
+
+  y = drawFloralList(ctx, mw("by"), data.kind === "lagan" ? data.by : [], y);
+  if (data.kind === "shaadi") {
+    y = drawFloralList(ctx, mw("arakin"), data.arakin, y);
+    y = drawFloralList(ctx, mw("muntazir"), data.muntazir, y);
+    if (data.familyName) {
+      y = y + 50;
+      setFont(ctx, "700", 27, FONT_HINDI);
+      ctx.fillStyle = FLORAL.ink;
+      ctx.textAlign = "center";
+      drawText(ctx, currentLang === "en" ? "All " + data.familyName + " family" : "समस्त " + data.familyName + " परिवार", CENTER_X, y);
+    }
+  }
+  if (data.group) {
+    y = y + 50;
+    setFont(ctx, "400", 22, FONT_HINDI);
+    ctx.fillStyle = FLORAL.soft;
+    y = drawWrappedCentered(ctx, data.group, CENTER_X, y, 700, 32) - 32;
+    for (var g = 0; g < data.panchayat.length; g++) {
+      y = drawWrappedCentered(ctx, data.panchayat[g], CENTER_X, y + 32, 700, 32) - 32;
+    }
+  }
+  return y;
+}
+
+function renderMarriageCard() {
+  var data = readMarriageData();
+  var bottom = drawMarriageCard(measureCanvas.getContext("2d"), data, 3400);
+  var height = Math.max(CARD_MIN_H, Math.ceil(bottom + 250));
+  var canvas = getById("marriageCanvas");
+  if (canvas.height !== height) { canvas.height = height; }
+  drawMarriageCard(canvas.getContext("2d"), data, height);
+}
+
+var marriageSendMode = "styled";
+var marriageRenderPending = false;
+
+function setMarriageNote(text, highlight) {
+  var note = getById("marriageNote");
+  note.textContent = text;
+  if (highlight) { note.classList.add("guide"); } else { note.classList.remove("guide"); }
+}
+
+function setMarriageMode(mode) {
+  marriageSendMode = mode;
+  getById("m_modeCard").setAttribute("aria-pressed", mode === "card" ? "true" : "false");
+  getById("m_modeStyled").setAttribute("aria-pressed", mode === "styled" ? "true" : "false");
+  getById("m_cardPreview").hidden = mode !== "card";
+  getById("m_textDetails").open = mode === "styled";
+  if (mode === "card") {
+    setMarriageNote(isPhone() ? dt("helpPhoneCard") : dt("helpComputerCard"));
+  } else {
+    setMarriageNote("");
+  }
+  updateMarriage();
+}
+
+function marriageCardFileName(data, extension) {
+  return (data.kind === "lagan" ? "lagan" : "shaadi") + "-" + (data.date || todayIso()) + "." + extension;
+}
+
+// Sends the card: share menu on a phone, copy to clipboard on a computer.
+function sendMarriageCard(data) {
+  renderMarriageCard();
+  var canvas = getById("marriageCanvas");
+
+  if (isPhone()) {
+    var jpegBlob = dataUrlToBlob(canvas.toDataURL("image/jpeg", 0.93));
+    var file = new File([jpegBlob], marriageCardFileName(data, "jpg"), { type: "image/jpeg" });
+    var shareData = { files: [file] };
+    if (navigator.canShare && navigator.canShare(shareData)) {
+      navigator.share(shareData).then(function () {
+        setMarriageNote(dt("doneShared"));
+      }, function (error) {
+        if (error && error.name === "AbortError") { return; }
+        setMarriageNote(dt("shareFailed"));
+      });
+      return;
+    }
+  }
+
+  var pngBlob = dataUrlToBlob(canvas.toDataURL("image/png"));
+  try {
+    navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]).then(function () {
+      setMarriageNote(dt("doneComputer"), true);
+    }, function () {
+      downloadBlob(pngBlob, marriageCardFileName(data, "png"));
+      setMarriageNote(dt("doneComputerDownload"), true);
+    });
+  } catch (e) {
+    downloadBlob(pngBlob, marriageCardFileName(data, "png"));
+    setMarriageNote(dt("doneComputerDownload"), true);
+  }
+  window.open("https://web.whatsapp.com/", "_blank");
+}
+
 // ---------------------------------------------------------------------
 // Page behaviour and sending
 // ---------------------------------------------------------------------
@@ -3605,6 +4361,13 @@ function updateMarriage() {
   box.classList.add("wa");
   showWhatsAppPreview(box, buildMarriageText(data));
   getById("m_dayShow").textContent = data.date ? "(" + dayNameOf(data.date) + ")" : "";
+  if (marriageSendMode === "card" && !marriageRenderPending) {
+    marriageRenderPending = true;
+    requestAnimationFrame(function () {
+      marriageRenderPending = false;
+      renderMarriageCard();
+    });
+  }
 }
 
 function findMarriageMissing(data) {
@@ -3632,6 +4395,10 @@ function sendMarriageNotice() {
   errorBox.hidden = true;
   var message = buildMarriageText(data);
   saveSubmission("marriage", data.kind, data.kind === "shaadi" ? mw("title") : mw("laganTitle"), data, message);
+  if (marriageSendMode === "card") {
+    sendMarriageCard(data);
+    return;
+  }
   copyAsBackup(message);
   openWhatsApp(message);
   var note = getById("marriageNote");
@@ -3644,6 +4411,8 @@ function sendMarriageNotice() {
 // ---------------------------------------------------------------------
 
 getById("sendMarriage").addEventListener("click", sendMarriageNotice);
+getById("m_modeCard").addEventListener("click", function () { setMarriageMode("card"); });
+getById("m_modeStyled").addEventListener("click", function () { setMarriageMode("styled"); });
 
 // The district list depends on the state, so it is refreshed before the preview.
 getById("m_state").addEventListener("change", function () {
@@ -3999,6 +4768,7 @@ if (document.fonts && document.fonts.load) {
     document.fonts.load('400 30px "Noto Serif Devanagari"', "अ Aa 0123"),
     document.fonts.load('600 30px "Noto Serif Devanagari"', "अ Aa 0123"),
     document.fonts.load('700 70px "Noto Serif Devanagari"', "अ Aa 0123"),
+    document.fonts.load('400 80px "Great Vibes"', "Aa"),
     document.fonts.load('400 34px "Amiri"', "إِنَّا"),
     document.fonts.load('700 38px "Amiri"', "إِنَّا")
   ]).then(updateDeath, updateDeath);
